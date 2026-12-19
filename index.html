@@ -99,6 +99,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .acts button{border:0;border-radius:12px;min-height:48px;font-weight:700;background:var(--soft);color:var(--ink)}
 .acts .primary{background:var(--red);color:#fff}
 #wmsg{text-align:center;min-height:24px;font-size:15px;margin-bottom:10px}
+.bs{width:100%;text-align:start;margin-top:14px;display:grid;gap:6px}.bsh{font-size:13px;font-weight:600;color:var(--mute)}.bsc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px;font-size:15px}.bsc .bz{font-size:30px;color:var(--red);text-align:center}.bsc b{font-size:18px;font-weight:500}.bsc i{color:var(--mute);font-style:normal;font-size:13px}.bsc small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.bsc small b{font-size:14px}
 .exs{width:100%;text-align:start;margin-top:14px;display:grid;gap:8px}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
 .ex .z{font-size:19px;line-height:1.35}.ex .z b{color:var(--red)}
@@ -649,6 +650,11 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 
 const PEN='<svg class="pen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
 
+let BS=null;const loadBs=()=>BS||(BS=fetch('bushou.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{BS=null;throw e}));
+function fillBs(el,h){loadBs().then(B=>{const nm=x=>{const n=B.n[x];return n?`<b class="zh">${esc(x)}</b> ${esc(n[0])} <i>(${esc(n[1])})</i>`:`<b class="zh">${esc(x)}</b>`};
+  const cs=[...h].filter(c=>B.c[c]&&!/[儿]/.test(c)||B.c[c]&&h.length==1);if(!cs.length){el.remove();return}
+  el.innerHTML='<div class="bsh">Bộ thủ ghép thành chữ</div>'+cs.map(c=>{const j=B.c[c],t=j.t=='h'&&j.s&&j.f?`Chữ hình thanh: ${esc(j.s)} gợi nghĩa, ${esc(j.f)} gợi âm`:j.t=='y'?'Chữ hội ý: ghép nghĩa các phần lại':j.t=='t'?'Chữ tượng hình: vẽ lại hình sự vật':'';
+    return `<div class="bsc"><span class="bz zh">${esc(c)}</span><div><div>${j.p.length>1?j.p.map(nm).join(' + '):'Chữ gốc, không tách nhỏ hơn'}</div><small>Bộ: ${nm(j.r)}${t?' · '+t:''}</small></div></div>`}).join('')}).catch(()=>el.remove())}
 let EX=null;const loadEx=()=>EX||(EX=fetch('examples.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{EX=null;throw e}));
 loadEx().catch(()=>{});
 function exHTML(h,list){if(!list?.length)return'';const e=esc(h);
@@ -680,8 +686,8 @@ function render(){counts();const st=$('stage');
 }
 function flip(){if(shown||!cur)return;shown=true;const w=BY[cur.h],m=S.set.mode;
   $('back').className='ans';
-  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button><div class="exs" id="exs"></div>`;
-  fillEx($('exs'),w.h);
+  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button><div class="bs" id="bs"></div><div class="exs" id="exs"></div>`;
+  fillBs($('bs'),w.h);fillEx($('exs'),w.h);
   $('wr').addEventListener('click',e=>{e.stopPropagation();openW(w)});
   $('tip').remove();$('flip').hidden=true;
   const c=S.cards[cur.h];
@@ -745,7 +751,7 @@ function list(){const q=$('q').value.trim().toLowerCase();const nq=q.normalize('
 $('q').addEventListener('input',list);
 $('list').addEventListener('click',e=>{const pk=e.target.closest('[data-pk]');if(pk){const h=pk.dataset.pk,i=S.pick.indexOf(h);if(i<0){S.pick.push(h);pk.setAttribute('aria-pressed','true');pk.textContent='✓'}else{S.pick.splice(i,1);delete S.known[h];pk.setAttribute('aria-pressed','false');pk.textContent='';pk.classList.remove('kn')}pickQ=null;save();pickUI();return}
   const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w]);
-  const x=e.target.closest('[data-x]');if(x){const row=x.closest('.row'),n=row.nextElementSibling;if(n?.classList.contains('rx')){n.remove();x.querySelector('.more').textContent='Câu ví dụ';return}const d=document.createElement('div');d.className='rx';d.innerHTML='<div class="exs">Đang tải...</div>';row.after(d);x.querySelector('.more').textContent='Ẩn câu ví dụ';fillEx(d.firstChild,x.dataset.x)}});
+  const x=e.target.closest('[data-x]');if(x){const row=x.closest('.row'),n=row.nextElementSibling;if(n?.classList.contains('rx')){n.remove();x.querySelector('.more').textContent='Câu ví dụ';return}const d=document.createElement('div');d.className='rx';d.innerHTML='<div class="bs"></div><div class="exs">Đang tải...</div>';row.after(d);x.querySelector('.more').textContent='Ẩn câu ví dụ';fillBs(d.firstChild,x.dataset.x);fillEx(d.children[1],x.dataset.x)}});
 
 // ===== cách viết =====
 let SD=null,writers=[],wq=0,wword=null,lastFocus=null;

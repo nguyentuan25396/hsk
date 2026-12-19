@@ -1,0 +1,3 @@
+bushou.json: du lieu tach chu (decomposition, radical, etymology type) lay tu Make Me a Hanzi dictionary.txt
+https://github.com/skishore/makemeahanzi - GNU LGPL v3 (or later). Du lieu goc: Unihan, CJKlib.
+Ten Han Viet va nghia tieng Viet cua bo thu do du an tu soan.
