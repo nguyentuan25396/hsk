@@ -1,0 +1,24 @@
+name: Tao am thanh
+on:
+  push:
+    paths: ['audio/lines.json','tools/tts.py','.github/workflows/tts.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu torch "kokoro>=0.9.4" "misaki[zh]>=0.9.4" soundfile
+      - run: python tools/tts.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git commit -m "Cập nhật file âm thanh" || echo "khong co gi moi"
+          git push
