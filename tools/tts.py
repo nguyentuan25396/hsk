@@ -6,9 +6,7 @@ REPO='hexgrad/Kokoro-82M-v1.1-zh'
 lines=json.load(open('audio/lines.json'))
 os.makedirs('audio/f',exist_ok=True)
 model=KModel(repo_id=REPO).eval()
-en=KPipeline(lang_code='a',repo_id=REPO,model=False)
-def en_callable(t): return next(en(t)).phonemes
-zh=KPipeline(lang_code='z',repo_id=REPO,model=model,en_callable=en_callable)
+zh=KPipeline(lang_code='z',repo_id=REPO,model=model)
 idx={}
 todo=[l for l in lines if not os.path.exists('audio/f/'+l['f'])]
 print('todo',len(todo),'of',len(lines),flush=True)
