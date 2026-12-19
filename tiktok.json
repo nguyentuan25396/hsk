@@ -1,0 +1,1802 @@
+[
+{
+"不客气 (bú kèqi) = công ty": "sai",
+"不客气 (bú kèqi) = tiếng, giờ đồng hồ": "sai",
+"不客气 (bú kèqi) = đẹp, hay (để xem)": "sai",
+"不客气 (bú kèqi) = đừng khách sáo, không có gì": "dung"
+},
+{
+"对不起 (duìbuqǐ) = tên": "sai",
+"对不起 (duìbuqǐ) = ở, tại; đang": "sai",
+"对不起 (duìbuqǐ) = xin lỗi": "dung",
+"对不起 (duìbuqǐ) = trời mưa": "sai"
+},
+{
+"没关系 (méi guānxi) = họ (nữ)": "sai",
+"没关系 (méi guānxi) = năm": "sai",
+"没关系 (méi guānxi) = không sao, không có gì": "dung",
+"没关系 (méi guānxi) = kia, đó": "sai"
+},
+{
+"没事 (méishì) = ngày (trong tháng); số": "sai",
+"没事 (méishì) = không sao, không có việc gì": "dung",
+"没事 (méishì) = đang": "sai",
+"没事 (méishì) = mọi người": "sai"
+},
+{
+"你好 (nǐ hǎo) = em nhỏ, các bé": "sai",
+"你好 (nǐ hǎo) = hay, dễ nghe": "sai",
+"你好 (nǐ hǎo) = xin chào": "dung",
+"你好 (nǐ hǎo) = thì sao? (trợ từ)": "sai"
+},
+{
+"请 (qǐng) = năm ngoái": "sai",
+"请 (qǐng) = học sinh trung học": "sai",
+"请 (qǐng) = họ (nữ)": "sai",
+"请 (qǐng) = mời; xin (lịch sự)": "dung"
+},
+{
+"请问 (qǐngwèn) = cơm": "sai",
+"请问 (qǐngwèn) = xin hỏi": "dung",
+"请问 (qǐngwèn) = đồng (tiền, khẩu ngữ); miếng": "sai",
+"请问 (qǐngwèn) = thật": "sai"
+},
+{
+"谢谢 (xièxie) = quá": "sai",
+"谢谢 (xièxie) = đừng": "sai",
+"谢谢 (xièxie) = hai": "sai",
+"谢谢 (xièxie) = cảm ơn": "dung"
+},
+{
+"再见 (zàijiàn) = tạm biệt": "dung",
+"再见 (zàijiàn) = cái này": "sai",
+"再见 (zàijiàn) = biết": "sai",
+"再见 (zàijiàn) = mới": "sai"
+},
+{
+"喂 (wèi) = bên kia": "sai",
+"喂 (wèi) = alô (nghe điện thoại)": "dung",
+"喂 (wèi) = học": "sai",
+"喂 (wèi) = nóng": "sai"
+},
+{
+"爸爸 (bàba) = bố": "dung",
+"爸爸 (bàba) = không? (trợ từ nghi vấn)": "sai",
+"爸爸 (bàba) = số không": "sai",
+"爸爸 (bàba) = học": "sai"
+},
+{
+"妈妈 (māma) = bảy": "sai",
+"妈妈 (māma) = học sinh tiểu học": "sai",
+"妈妈 (māma) = mẹ": "dung",
+"妈妈 (māma) = năm": "sai"
+},
+{
+"哥哥 (gēge) = tiếng, giờ đồng hồ": "sai",
+"哥哥 (gēge) = nó (đồ vật, con vật)": "sai",
+"哥哥 (gēge) = tìm": "sai",
+"哥哥 (gēge) = anh trai": "dung"
+},
+{
+"姐姐 (jiějie) = chị gái": "dung",
+"姐姐 (jiějie) = lại, nữa": "sai",
+"姐姐 (jiějie) = tiếng Trung": "sai",
+"姐姐 (jiějie) = rồi (trợ từ)": "sai"
+},
+{
+"弟弟 (dìdi) = nhé, đi (trợ từ)": "sai",
+"弟弟 (dìdi) = biết": "sai",
+"弟弟 (dìdi) = ở đâu": "sai",
+"弟弟 (dìdi) = em trai": "dung"
+},
+{
+"妹妹 (mèimei) = em gái": "dung",
+"妹妹 (mèimei) = gọi, tên là": "sai",
+"妹妹 (mèimei) = một": "sai",
+"妹妹 (mèimei) = ba": "sai"
+},
+{
+"儿子 (érzi) = gọi điện thoại": "sai",
+"儿子 (érzi) = rạp chiếu phim": "sai",
+"儿子 (érzi) = bạn học": "sai",
+"儿子 (érzi) = con trai": "dung"
+},
+{
+"女儿 (nǚ'ér) = bao nhiêu": "sai",
+"女儿 (nǚ'ér) = ban ngày": "sai",
+"女儿 (nǚ'ér) = muốn, cần": "sai",
+"女儿 (nǚ'ér) = con gái": "dung"
+},
+{
+"孩子 (háizi) = bên này": "sai",
+"孩子 (háizi) = đứa trẻ, con": "dung",
+"孩子 (háizi) = chủ nhật": "sai",
+"孩子 (háizi) = hay, dễ nghe": "sai"
+},
+{
+"家人 (jiārén) = yêu": "sai",
+"家人 (jiārén) = buổi tối": "sai",
+"家人 (jiārén) = người nhà": "dung",
+"家人 (jiārén) = ai": "sai"
+},
+{
+"人 (rén) = người": "dung",
+"人 (rén) = vô cùng": "sai",
+"人 (rén) = họ": "sai",
+"人 (rén) = trung học": "sai"
+},
+{
+"朋友 (péngyou) = trăm": "sai",
+"朋友 (péngyou) = tiếng, giờ đồng hồ": "sai",
+"朋友 (péngyou) = bạn bè": "dung",
+"朋友 (péngyou) = trong": "sai"
+},
+{
+"男朋友 (nánpéngyou) = bạn trai": "dung",
+"男朋友 (nánpéngyou) = xin hỏi": "sai",
+"男朋友 (nánpéngyou) = nói chuyện": "sai",
+"男朋友 (nánpéngyou) = ngoài": "sai"
+},
+{
+"女朋友 (nǚpéngyou) = bạn gái": "dung",
+"女朋友 (nǚpéngyou) = không sao, không có gì": "sai",
+"女朋友 (nǚpéngyou) = họ (nữ)": "sai",
+"女朋友 (nǚpéngyou) = bây giờ": "sai"
+},
+{
+"先生 (xiānsheng) = ông, ngài; chồng": "dung",
+"先生 (xiānsheng) = ngày; trời": "sai",
+"先生 (xiānsheng) = thức dậy": "sai",
+"先生 (xiānsheng) = nữ": "sai"
+},
+{
+"女士 (nǚshì) = vui, thú vị": "sai",
+"女士 (nǚshì) = thích": "sai",
+"女士 (nǚshì) = hay, dễ nghe": "sai",
+"女士 (nǚshì) = bà, quý cô": "dung"
+},
+{
+"小朋友 (xiǎopéngyǒu) = nước": "sai",
+"小朋友 (xiǎopéngyǒu) = em nhỏ, các bé": "dung",
+"小朋友 (xiǎopéngyǒu) = bốn": "sai",
+"小朋友 (xiǎopéngyǒu) = một": "sai"
+},
+{
+"男 (nán) = một chút": "sai",
+"男 (nán) = điện thoại": "sai",
+"男 (nán) = em nhỏ, các bé": "sai",
+"男 (nán) = nam": "dung"
+},
+{
+"女 (nǚ) = đẹp": "sai",
+"女 (nǚ) = miệng; (lượng từ đếm người trong nhà)": "sai",
+"女 (nǚ) = mưa": "sai",
+"女 (nǚ) = nữ": "dung"
+},
+{
+"们 (men) = (hậu tố số nhiều chỉ người)": "dung",
+"们 (men) = bác sĩ": "sai",
+"们 (men) = taxi": "sai",
+"们 (men) = thời gian": "sai"
+},
+{
+"名字 (míngzi) = tên": "dung",
+"名字 (míngzi) = ngày": "sai",
+"名字 (míngzi) = gọi, tên là": "sai",
+"名字 (míngzi) = bao nhiêu": "sai"
+},
+{
+"大家 (dàjiā) = chữ Hán": "sai",
+"大家 (dàjiā) = nghìn": "sai",
+"大家 (dàjiā) = mọi người": "dung",
+"大家 (dàjiā) = nói": "sai"
+},
+{
+"一 (yī) = nghe": "sai",
+"一 (yī) = đến, tới": "sai",
+"一 (yī) = buổi sáng": "sai",
+"一 (yī) = một": "dung"
+},
+{
+"二 (èr) = lúc, khi": "sai",
+"二 (èr) = hai": "dung",
+"二 (èr) = chị gái": "sai",
+"二 (èr) = đúng": "sai"
+},
+{
+"三 (sān) = đi ngủ": "sai",
+"三 (sān) = ba": "dung",
+"三 (sān) = trời mưa": "sai",
+"三 (sān) = ngồi; đi (xe, tàu)": "sai"
+},
+{
+"四 (sì) = mới": "sai",
+"四 (sì) = bốn": "dung",
+"四 (sì) = có thể": "sai",
+"四 (sì) = muộn": "sai"
+},
+{
+"五 (wǔ) = trước": "sai",
+"五 (wǔ) = tôi": "sai",
+"五 (wǔ) = năm": "dung",
+"五 (wǔ) = cơm, bữa ăn": "sai"
+},
+{
+"六 (liù) = em trai": "sai",
+"六 (liù) = sáu": "dung",
+"六 (liù) = mặc": "sai",
+"六 (liù) = thầy giáo, cô giáo": "sai"
+},
+{
+"七 (qī) = tivi": "sai",
+"七 (qī) = mua": "sai",
+"七 (qī) = bảy": "dung",
+"七 (qī) = có một số": "sai"
+},
+{
+"八 (bā) = hiệu sách": "sai",
+"八 (bā) = tám": "dung",
+"八 (bā) = có": "sai",
+"八 (bā) = đồng (tiền, khẩu ngữ); miếng": "sai"
+},
+{
+"九 (jiǔ) = nói": "sai",
+"九 (jiǔ) = chín": "dung",
+"九 (jiǔ) = nghe": "sai",
+"九 (jiǔ) = đừng khách sáo, không có gì": "sai"
+},
+{
+"十 (shí) = bài hát": "sai",
+"十 (shí) = tháng; mặt trăng": "sai",
+"十 (shí) = mười": "dung",
+"十 (shí) = bữa trưa": "sai"
+},
+{
+"零 (líng) = hai (dùng trước lượng từ)": "sai",
+"零 (líng) = số không": "dung",
+"零 (líng) = quần áo": "sai",
+"零 (líng) = đẹp, hay (để xem)": "sai"
+},
+{
+"百 (bǎi) = tuổi": "sai",
+"百 (bǎi) = buổi sáng sớm": "sai",
+"百 (bǎi) = tuần, thứ": "sai",
+"百 (bǎi) = trăm": "dung"
+},
+{
+"千 (qiān) = bán": "sai",
+"千 (qiān) = nghìn": "dung",
+"千 (qiān) = gọi, tên là": "sai",
+"千 (qiān) = bây giờ": "sai"
+},
+{
+"两 (liǎng) = cảm ơn": "sai",
+"两 (liǎng) = hai (dùng trước lượng từ)": "dung",
+"两 (liǎng) = đồng (tiền, khẩu ngữ); miếng": "sai",
+"两 (liǎng) = bố": "sai"
+},
+{
+"半 (bàn) = em trai": "sai",
+"半 (bàn) = một nửa, rưỡi": "dung",
+"半 (bàn) = xe": "sai",
+"半 (bàn) = cái cốc": "sai"
+},
+{
+"一半 (yíbàn) = đi làm": "sai",
+"一半 (yíbàn) = lái xe": "sai",
+"一半 (yíbàn) = một nửa": "dung",
+"一半 (yíbàn) = đúng": "sai"
+},
+{
+"第 (dì) = rẻ": "sai",
+"第 (dì) = thứ (số thứ tự)": "dung",
+"第 (dì) = ở đâu (khẩu ngữ)": "sai",
+"第 (dì) = ở, tại; đang": "sai"
+},
+{
+"个 (gè) = tiếng, giờ đồng hồ": "sai",
+"个 (gè) = nhỏ": "sai",
+"个 (gè) = mới": "sai",
+"个 (gè) = cái, chiếc (lượng từ chung)": "dung"
+},
+{
+"本 (běn) = thời gian": "sai",
+"本 (běn) = cuốn, quyển": "dung",
+"本 (běn) = món ăn; rau": "sai",
+"本 (běn) = không sao, không có gì": "sai"
+},
+{
+"件 (jiàn) = còn, vẫn": "sai",
+"件 (jiàn) = mọi người": "sai",
+"件 (jiàn) = chiếc, việc (lượng từ)": "dung",
+"件 (jiàn) = đi làm": "sai"
+},
+{
+"口 (kǒu) = nước": "sai",
+"口 (kǒu) = bên kia": "sai",
+"口 (kǒu) = tiểu học": "sai",
+"口 (kǒu) = miệng; (lượng từ đếm người trong nhà)": "dung"
+},
+{
+"块 (kuài) = em trai": "sai",
+"块 (kuài) = đồng (tiền, khẩu ngữ); miếng": "dung",
+"块 (kuài) = không": "sai",
+"块 (kuài) = một": "sai"
+},
+{
+"元 (yuán) = tiểu học": "sai",
+"元 (yuán) = đồng (đơn vị tiền)": "dung",
+"元 (yuán) = nào": "sai",
+"元 (yuán) = mở; lái": "sai"
+},
+{
+"只 (zhī) = lái xe": "sai",
+"只 (zhī) = con (lượng từ cho động vật)": "dung",
+"只 (zhī) = thật": "sai",
+"只 (zhī) = to, lớn": "sai"
+},
+{
+"些 (xiē) = ngày": "sai",
+"些 (xiē) = một vài, những": "dung",
+"些 (xiē) = cô ấy, bà ấy": "sai",
+"些 (xiē) = chơi": "sai"
+},
+{
+"一点儿 (yìdiǎnr) = một chút": "dung",
+"一点儿 (yìdiǎnr) = sáu": "sai",
+"一点儿 (yìdiǎnr) = những cái này": "sai",
+"一点儿 (yìdiǎnr) = trước": "sai"
+},
+{
+"一些 (yìxiē) = giờ (mấy giờ); điểm": "sai",
+"一些 (yìxiē) = một số, một ít": "dung",
+"一些 (yìxiē) = trời mưa": "sai",
+"一些 (yìxiē) = ngày": "sai"
+},
+{
+"钱 (qián) = Trung Quốc": "sai",
+"钱 (qián) = tiền": "dung",
+"钱 (qián) = là": "sai",
+"钱 (qián) = thứ (số thứ tự)": "sai"
+},
+{
+"多少 (duōshao) = bao nhiêu": "dung",
+"多少 (duōshao) = buổi sáng": "sai",
+"多少 (duōshao) = siêu thị": "sai",
+"多少 (duōshao) = ở đây": "sai"
+},
+{
+"年 (nián) = công việc; làm việc": "sai",
+"年 (nián) = bữa sáng": "sai",
+"年 (nián) = thời tiết": "sai",
+"年 (nián) = năm": "dung"
+},
+{
+"月 (yuè) = máy tính": "sai",
+"月 (yuè) = tháng; mặt trăng": "dung",
+"月 (yuè) = alô (nghe điện thoại)": "sai",
+"月 (yuè) = cũng": "sai"
+},
+{
+"日 (rì) = phim": "sai",
+"日 (rì) = ngày": "dung",
+"日 (rì) = ngủ": "sai",
+"日 (rì) = đồ vật": "sai"
+},
+{
+"号 (hào) = đồng (tiền, khẩu ngữ); miếng": "sai",
+"号 (hào) = phòng": "sai",
+"号 (hào) = một chút": "sai",
+"号 (hào) = ngày (trong tháng); số": "dung"
+},
+{
+"天 (tiān) = ngày; trời": "dung",
+"天 (tiān) = cơm": "sai",
+"天 (tiān) = ở, sống": "sai",
+"天 (tiān) = người": "sai"
+},
+{
+"星期 (xīngqī) = tuần, thứ": "dung",
+"星期 (xīngqī) = chúng tôi, chúng ta": "sai",
+"星期 (xīngqī) = thời gian": "sai",
+"星期 (xīngqī) = đẹp": "sai"
+},
+{
+"星期日 (xīngqīrì) = thầy giáo, cô giáo": "sai",
+"星期日 (xīngqīrì) = chủ nhật": "dung",
+"星期日 (xīngqīrì) = (hậu tố số nhiều chỉ người)": "sai",
+"星期日 (xīngqīrì) = hai (dùng trước lượng từ)": "sai"
+},
+{
+"星期天 (xīngqītiān) = ở, sống": "sai",
+"星期天 (xīngqītiān) = hai (dùng trước lượng từ)": "sai",
+"星期天 (xīngqītiān) = chủ nhật": "dung",
+"星期天 (xīngqītiān) = tạm biệt": "sai"
+},
+{
+"今天 (jīntiān) = đến, tới": "sai",
+"今天 (jīntiān) = ba": "sai",
+"今天 (jīntiān) = hôm nay": "dung",
+"今天 (jīntiān) = tháng; mặt trăng": "sai"
+},
+{
+"明天 (míngtiān) = về": "sai",
+"明天 (míngtiān) = cô ấy, bà ấy": "sai",
+"明天 (míngtiān) = ngày mai": "dung",
+"明天 (míngtiān) = cũng": "sai"
+},
+{
+"昨天 (zuótiān) = một vài, những": "sai",
+"昨天 (zuótiān) = buổi sáng": "sai",
+"昨天 (zuótiān) = đi": "sai",
+"昨天 (zuótiān) = hôm qua": "dung"
+},
+{
+"今年 (jīnnián) = năm nay": "dung",
+"今年 (jīnnián) = đọc sách; đi học": "sai",
+"今年 (jīnnián) = tốt, hay": "sai",
+"今年 (jīnnián) = chữ Hán": "sai"
+},
+{
+"明年 (míngnián) = ở, sống": "sai",
+"明年 (míngnián) = biết (làm gì); sẽ": "sai",
+"明年 (míngnián) = năm sau": "dung",
+"明年 (míngnián) = sủi cảo": "sai"
+},
+{
+"去年 (qùnián) = năm ngoái": "dung",
+"去年 (qùnián) = alô (nghe điện thoại)": "sai",
+"去年 (qùnián) = cảm ơn": "sai",
+"去年 (qùnián) = đứa trẻ, con": "sai"
+},
+{
+"现在 (xiànzài) = bây giờ": "dung",
+"现在 (xiànzài) = bên, phía": "sai",
+"现在 (xiànzài) = có một số": "sai",
+"现在 (xiànzài) = đồng (đơn vị tiền)": "sai"
+},
+{
+"时候 (shíhou) = rất": "sai",
+"时候 (shíhou) = lúc, khi": "dung",
+"时候 (shíhou) = cho, đưa": "sai",
+"时候 (shíhou) = vui, thú vị": "sai"
+},
+{
+"时间 (shíjiān) = thời gian": "dung",
+"时间 (shíjiān) = điện thoại di động": "sai",
+"时间 (shíjiān) = bữa sáng": "sai",
+"时间 (shíjiān) = phòng": "sai"
+},
+{
+"小时 (xiǎoshí) = cảm ơn": "sai",
+"小时 (xiǎoshí) = nam": "sai",
+"小时 (xiǎoshí) = tuần, thứ": "sai",
+"小时 (xiǎoshí) = tiếng, giờ đồng hồ": "dung"
+},
+{
+"分钟 (fēnzhōng) = nữ": "sai",
+"分钟 (fēnzhōng) = ở đây": "sai",
+"分钟 (fēnzhōng) = buổi trưa": "sai",
+"分钟 (fēnzhōng) = phút": "dung"
+},
+{
+"点 (diǎn) = sau": "sai",
+"点 (diǎn) = cho, đưa": "sai",
+"点 (diǎn) = giờ (mấy giờ); điểm": "dung",
+"点 (diǎn) = học sinh": "sai"
+},
+{
+"分 (fēn) = giờ (mấy giờ); điểm": "sai",
+"分 (fēn) = bánh mì": "sai",
+"分 (fēn) = phút; xu": "dung",
+"分 (fēn) = về": "sai"
+},
+{
+"早上 (zǎoshang) = mưa": "sai",
+"早上 (zǎoshang) = quá": "sai",
+"早上 (zǎoshang) = buổi sáng sớm": "dung",
+"早上 (zǎoshang) = việc": "sai"
+},
+{
+"上午 (shàngwǔ) = nước, quốc gia": "sai",
+"上午 (shàngwǔ) = mặc": "sai",
+"上午 (shàngwǔ) = buổi sáng": "dung",
+"上午 (shàngwǔ) = tiếng Hán, tiếng Trung": "sai"
+},
+{
+"中午 (zhōngwǔ) = con mèo": "sai",
+"中午 (zhōngwǔ) = buổi trưa": "dung",
+"中午 (zhōngwǔ) = xem, nhìn": "sai",
+"中午 (zhōngwǔ) = số không": "sai"
+},
+{
+"下午 (xiàwǔ) = có thể, được phép": "sai",
+"下午 (xiàwǔ) = không sao, không có gì": "sai",
+"下午 (xiàwǔ) = bên kia": "sai",
+"下午 (xiàwǔ) = buổi chiều": "dung"
+},
+{
+"晚上 (wǎnshang) = thích": "sai",
+"晚上 (wǎnshang) = năm sau": "sai",
+"晚上 (wǎnshang) = buổi tối": "dung",
+"晚上 (wǎnshang) = bạn bè": "sai"
+},
+{
+"白天 (báitiān) = ban ngày": "dung",
+"白天 (báitiān) = trăm": "sai",
+"白天 (báitiān) = ngoài": "sai",
+"白天 (báitiān) = đọc": "sai"
+},
+{
+"岁 (suì) = đi làm": "sai",
+"岁 (suì) = tuổi": "dung",
+"岁 (suì) = lúc, khi": "sai",
+"岁 (suì) = cảm thấy": "sai"
+},
+{
+"菜 (cài) = những cái này": "sai",
+"菜 (cài) = món ăn; rau": "dung",
+"菜 (cài) = gặp": "sai",
+"菜 (cài) = bạn trai": "sai"
+},
+{
+"茶 (chá) = trăm": "sai",
+"茶 (chá) = phòng": "sai",
+"茶 (chá) = em gái": "sai",
+"茶 (chá) = trà": "dung"
+},
+{
+"包子 (bāozi) = đồng (tiền, khẩu ngữ); miếng": "sai",
+"包子 (bāozi) = nào": "sai",
+"包子 (bāozi) = bác sĩ": "sai",
+"包子 (bāozi) = bánh bao": "dung"
+},
+{
+"饺子 (jiǎozi) = tìm": "sai",
+"饺子 (jiǎozi) = mới": "sai",
+"饺子 (jiǎozi) = sủi cảo": "dung",
+"饺子 (jiǎozi) = bên, phía": "sai"
+},
+{
+"米饭 (mǐfàn) = bốn": "sai",
+"米饭 (mǐfàn) = đẹp": "sai",
+"米饭 (mǐfàn) = có thể": "sai",
+"米饭 (mǐfàn) = cơm": "dung"
+},
+{
+"面条儿 (miàntiáor) = gọi, tên là": "sai",
+"面条儿 (miàntiáor) = bảy": "sai",
+"面条儿 (miàntiáor) = mì sợi": "dung",
+"面条儿 (miàntiáor) = taxi": "sai"
+},
+{
+"面包 (miànbāo) = những cái nào": "sai",
+"面包 (miànbāo) = trong": "sai",
+"面包 (miànbāo) = bánh mì": "dung",
+"面包 (miànbāo) = muốn, cần": "sai"
+},
+{
+"鸡蛋 (jīdàn) = học sinh tiểu học": "sai",
+"鸡蛋 (jīdàn) = bữa sáng": "sai",
+"鸡蛋 (jīdàn) = bạn gái": "sai",
+"鸡蛋 (jīdàn) = trứng gà": "dung"
+},
+{
+"牛奶 (niúnǎi) = tàu hỏa": "sai",
+"牛奶 (niúnǎi) = đọc": "sai",
+"牛奶 (niúnǎi) = sữa bò": "dung",
+"牛奶 (niúnǎi) = đồ vật": "sai"
+},
+{
+"水 (shuǐ) = mọi người": "sai",
+"水 (shuǐ) = về": "sai",
+"水 (shuǐ) = nói chuyện": "sai",
+"水 (shuǐ) = nước": "dung"
+},
+{
+"水果 (shuǐguǒ) = hoa quả": "dung",
+"水果 (shuǐguǒ) = ngủ": "sai",
+"水果 (shuǐguǒ) = tìm": "sai",
+"水果 (shuǐguǒ) = học sinh trung học": "sai"
+},
+{
+"苹果 (píngguǒ) = bao nhiêu": "sai",
+"苹果 (píngguǒ) = quả táo": "dung",
+"苹果 (píngguǒ) = vô cùng": "sai",
+"苹果 (píngguǒ) = thế nào, ra sao": "sai"
+},
+{
+"饭 (fàn) = tạm biệt": "sai",
+"饭 (fàn) = gọi, tên là": "sai",
+"饭 (fàn) = cơm, bữa ăn": "dung",
+"饭 (fàn) = học sinh trung học": "sai"
+},
+{
+"早饭 (zǎofàn) = ngon": "sai",
+"早饭 (zǎofàn) = bài hát": "sai",
+"早饭 (zǎofàn) = bữa sáng": "dung",
+"早饭 (zǎofàn) = về": "sai"
+},
+{
+"午饭 (wǔfàn) = đi": "sai",
+"午饭 (wǔfàn) = năm nay": "sai",
+"午饭 (wǔfàn) = bữa trưa": "dung",
+"午饭 (wǔfàn) = nhỏ": "sai"
+},
+{
+"晚饭 (wǎnfàn) = bữa tối": "dung",
+"晚饭 (wǎnfàn) = mưa": "sai",
+"晚饭 (wǎnfàn) = một chút": "sai",
+"晚饭 (wǎnfàn) = trong": "sai"
+},
+{
+"吃 (chī) = ăn": "dung",
+"吃 (chī) = anh trai": "sai",
+"吃 (chī) = phút; xu": "sai",
+"吃 (chī) = xin lỗi": "sai"
+},
+{
+"喝 (hē) = uống": "dung",
+"喝 (hē) = học tập": "sai",
+"喝 (hē) = chúng tôi, chúng ta": "sai",
+"喝 (hē) = năm nay": "sai"
+},
+{
+"做饭 (zuò fàn) = đồ vật": "sai",
+"做饭 (zuò fàn) = năm": "sai",
+"做饭 (zuò fàn) = chữ": "sai",
+"做饭 (zuò fàn) = nấu cơm": "dung"
+},
+{
+"好吃 (hǎochī) = quả táo": "sai",
+"好吃 (hǎochī) = hay, dễ nghe": "sai",
+"好吃 (hǎochī) = năm": "sai",
+"好吃 (hǎochī) = ngon": "dung"
+},
+{
+"杯子 (bēizi) = bị ốm": "sai",
+"杯子 (bēizi) = cái cốc": "dung",
+"杯子 (bēizi) = taxi": "sai",
+"杯子 (bēizi) = hai": "sai"
+},
+{
+"饭店 (fàndiàn) = những cái này": "sai",
+"饭店 (fàndiàn) = đại học": "sai",
+"饭店 (fàndiàn) = lạnh": "sai",
+"饭店 (fàndiàn) = nhà hàng; khách sạn": "dung"
+},
+{
+"家 (jiā) = nhà, gia đình": "dung",
+"家 (jiā) = sinh viên": "sai",
+"家 (jiā) = lúc, khi": "sai",
+"家 (jiā) = em nhỏ, các bé": "sai"
+},
+{
+"国 (guó) = sữa bò": "sai",
+"国 (guó) = nước, quốc gia": "dung",
+"国 (guó) = làm": "sai",
+"国 (guó) = chữ": "sai"
+},
+{
+"中国 (Zhōngguó) = vô cùng": "sai",
+"中国 (Zhōngguó) = Trung Quốc": "dung",
+"中国 (Zhōngguó) = cũng": "sai",
+"中国 (Zhōngguó) = thích": "sai"
+},
+{
+"商店 (shāngdiàn) = cửa hàng": "dung",
+"商店 (shāngdiàn) = cái gì": "sai",
+"商店 (shāngdiàn) = ngài, ông, bà (kính trọng)": "sai",
+"商店 (shāngdiàn) = bà, quý cô": "sai"
+},
+{
+"超市 (chāoshì) = bà, quý cô": "sai",
+"超市 (chāoshì) = vô cùng": "sai",
+"超市 (chāoshì) = siêu thị": "dung",
+"超市 (chāoshì) = nói chuyện": "sai"
+},
+{
+"店 (diàn) = tiệm, cửa hàng": "dung",
+"店 (diàn) = học sinh": "sai",
+"店 (diàn) = họ": "sai",
+"店 (diàn) = điện thoại di động": "sai"
+},
+{
+"书店 (shūdiàn) = hiệu sách": "dung",
+"书店 (shūdiàn) = chúng tôi, chúng ta": "sai",
+"书店 (shūdiàn) = dưới; xuống": "sai",
+"书店 (shūdiàn) = học tập": "sai"
+},
+{
+"房间 (fángjiān) = buổi chiều": "sai",
+"房间 (fángjiān) = năm": "sai",
+"房间 (fángjiān) = buổi sáng sớm": "sai",
+"房间 (fángjiān) = phòng": "dung"
+},
+{
+"里 (lǐ) = trong": "dung",
+"里 (lǐ) = nào": "sai",
+"里 (lǐ) = vô cùng": "sai",
+"里 (lǐ) = nước, quốc gia": "sai"
+},
+{
+"外 (wài) = nước": "sai",
+"外 (wài) = quá": "sai",
+"外 (wài) = ngoài": "dung",
+"外 (wài) = hôm qua": "sai"
+},
+{
+"外边 (wàibian) = một nửa, rưỡi": "sai",
+"外边 (wàibian) = điện thoại di động": "sai",
+"外边 (wàibian) = bên ngoài": "dung",
+"外边 (wàibian) = còn, vẫn": "sai"
+},
+{
+"上 (shàng) = bữa trưa": "sai",
+"上 (shàng) = lái xe": "sai",
+"上 (shàng) = một chút, thử (làm gì)": "sai",
+"上 (shàng) = trên; lên": "dung"
+},
+{
+"下 (xià) = dưới; xuống": "dung",
+"下 (xià) = anh ấy, ông ấy": "sai",
+"下 (xià) = nhỏ": "sai",
+"下 (xià) = phim": "sai"
+},
+{
+"前 (qián) = trước": "dung",
+"前 (qián) = máy tính": "sai",
+"前 (qián) = quen, quen biết": "sai",
+"前 (qián) = mọi người": "sai"
+},
+{
+"后 (hòu) = có thể": "sai",
+"后 (hòu) = ít": "sai",
+"后 (hòu) = sau": "dung",
+"后 (hòu) = ngày (trong tháng); số": "sai"
+},
+{
+"边 (biān) = bên, phía": "dung",
+"边 (biān) = phim": "sai",
+"边 (biān) = bên kia": "sai",
+"边 (biān) = thích": "sai"
+},
+{
+"这边 (zhèbiān) = bên này": "dung",
+"这边 (zhèbiān) = mẹ": "sai",
+"这边 (zhèbiān) = ngày; trời": "sai",
+"这边 (zhèbiān) = con trai": "sai"
+},
+{
+"那边 (nàbiān) = bên kia": "dung",
+"那边 (nàbiān) = tìm": "sai",
+"那边 (nàbiān) = đừng khách sáo, không có gì": "sai",
+"那边 (nàbiān) = sáu": "sai"
+},
+{
+"车 (chē) = con (lượng từ cho động vật)": "sai",
+"车 (chē) = bên này": "sai",
+"车 (chē) = xe": "dung",
+"车 (chē) = ai": "sai"
+},
+{
+"出租车 (chūzūchē) = to, lớn": "sai",
+"出租车 (chūzūchē) = ở đâu (khẩu ngữ)": "sai",
+"出租车 (chūzūchē) = con (lượng từ cho động vật)": "sai",
+"出租车 (chūzūchē) = taxi": "dung"
+},
+{
+"火车 (huǒchē) = trong": "sai",
+"火车 (huǒchē) = đừng khách sáo, không có gì": "sai",
+"火车 (huǒchē) = ngày (trong tháng); số": "sai",
+"火车 (huǒchē) = tàu hỏa": "dung"
+},
+{
+"飞机 (fēijī) = ngày; trời": "sai",
+"飞机 (fēijī) = máy bay": "dung",
+"飞机 (fēijī) = bên kia": "sai",
+"飞机 (fēijī) = ít": "sai"
+},
+{
+"开车 (kāichē) = lái xe": "dung",
+"开车 (kāichē) = năm": "sai",
+"开车 (kāichē) = học": "sai",
+"开车 (kāichē) = cuốn, quyển": "sai"
+},
+{
+"坐 (zuò) = ngồi; đi (xe, tàu)": "dung",
+"坐 (zuò) = mời; xin (lịch sự)": "sai",
+"坐 (zuò) = cửa hàng": "sai",
+"坐 (zuò) = đừng khách sáo, không có gì": "sai"
+},
+{
+"去 (qù) = xem, nhìn": "sai",
+"去 (qù) = đi": "dung",
+"去 (qù) = trước": "sai",
+"去 (qù) = chữ": "sai"
+},
+{
+"来 (lái) = em trai": "sai",
+"来 (lái) = ngài, ông, bà (kính trọng)": "sai",
+"来 (lái) = viết": "sai",
+"来 (lái) = đến, tới": "dung"
+},
+{
+"到 (dào) = mười": "sai",
+"到 (dào) = quen, quen biết": "sai",
+"到 (dào) = đến": "dung",
+"到 (dào) = nó (đồ vật, con vật)": "sai"
+},
+{
+"回 (huí) = muốn, cần": "sai",
+"回 (huí) = bệnh": "sai",
+"回 (huí) = tiệm, cửa hàng": "sai",
+"回 (huí) = về": "dung"
+},
+{
+"住 (zhù) = nóng": "sai",
+"住 (zhù) = đẹp, hay (để xem)": "sai",
+"住 (zhù) = ở, sống": "dung",
+"住 (zhù) = nó (đồ vật, con vật)": "sai"
+},
+{
+"学校 (xuéxiào) = ba": "sai",
+"学校 (xuéxiào) = có thể, được phép": "sai",
+"学校 (xuéxiào) = trường học": "dung",
+"学校 (xuéxiào) = ăn": "sai"
+},
+{
+"大学 (dàxué) = đại học": "dung",
+"大学 (dàxué) = phòng": "sai",
+"大学 (dàxué) = thế nào, ra sao": "sai",
+"大学 (dàxué) = hoa quả": "sai"
+},
+{
+"小学 (xiǎoxué) = tiểu học": "dung",
+"小学 (xiǎoxué) = cảm thấy": "sai",
+"小学 (xiǎoxué) = bánh mì": "sai",
+"小学 (xiǎoxué) = con (lượng từ cho động vật)": "sai"
+},
+{
+"中学 (zhōngxué) = nữ": "sai",
+"中学 (zhōngxué) = năm ngoái": "sai",
+"中学 (zhōngxué) = vui, thú vị": "sai",
+"中学 (zhōngxué) = trung học": "dung"
+},
+{
+"老师 (lǎoshī) = họ": "sai",
+"老师 (lǎoshī) = năm nay": "sai",
+"老师 (lǎoshī) = em nhỏ, các bé": "sai",
+"老师 (lǎoshī) = thầy giáo, cô giáo": "dung"
+},
+{
+"学生 (xuéshēng) = tiếng Trung": "sai",
+"学生 (xuéshēng) = cái gì": "sai",
+"学生 (xuéshēng) = một chút": "sai",
+"学生 (xuéshēng) = học sinh": "dung"
+},
+{
+"同学 (tóngxué) = mì sợi": "sai",
+"同学 (tóngxué) = sữa bò": "sai",
+"同学 (tóngxué) = bạn học": "dung",
+"同学 (tóngxué) = nhỏ": "sai"
+},
+{
+"大学生 (dàxuéshēng) = bệnh viện": "sai",
+"大学生 (dàxuéshēng) = đi khám bệnh": "sai",
+"大学生 (dàxuéshēng) = sinh viên": "dung",
+"大学生 (dàxuéshēng) = đồ vật": "sai"
+},
+{
+"小学生 (xiǎoxuéshēng) = trung học": "sai",
+"小学生 (xiǎoxuéshēng) = chín": "sai",
+"小学生 (xiǎoxuéshēng) = xin lỗi": "sai",
+"小学生 (xiǎoxuéshēng) = học sinh tiểu học": "dung"
+},
+{
+"中学生 (zhōngxuéshēng) = học sinh trung học": "dung",
+"中学生 (zhōngxuéshēng) = không": "sai",
+"中学生 (zhōngxuéshēng) = ngày": "sai",
+"中学生 (zhōngxuéshēng) = uống": "sai"
+},
+{
+"课 (kè) = nghìn": "sai",
+"课 (kè) = ở đây (khẩu ngữ)": "sai",
+"课 (kè) = bài học, tiết học": "dung",
+"课 (kè) = bà, quý cô": "sai"
+},
+{
+"上课 (shàngkè) = lên lớp, vào học": "dung",
+"上课 (shàngkè) = nước": "sai",
+"上课 (shàngkè) = muộn": "sai",
+"上课 (shàngkè) = có một số": "sai"
+},
+{
+"下课 (xiàkè) = ngài, ông, bà (kính trọng)": "sai",
+"下课 (xiàkè) = em gái": "sai",
+"下课 (xiàkè) = tan học": "dung",
+"下课 (xiàkè) = bên, phía": "sai"
+},
+{
+"上学 (shàngxué) = thế nào, sao": "sai",
+"上学 (shàngxué) = một": "sai",
+"上学 (shàngxué) = con gái": "sai",
+"上学 (shàngxué) = đi học": "dung"
+},
+{
+"学 (xué) = nóng": "sai",
+"学 (xué) = học": "dung",
+"学 (xué) = một": "sai",
+"学 (xué) = máy tính": "sai"
+},
+{
+"学习 (xuéxí) = ngồi; đi (xe, tàu)": "sai",
+"学习 (xuéxí) = đại học": "sai",
+"学习 (xuéxí) = học tập": "dung",
+"学习 (xuéxí) = sách": "sai"
+},
+{
+"读 (dú) = đọc": "dung",
+"读 (dú) = anh trai": "sai",
+"读 (dú) = trong": "sai",
+"读 (dú) = đồng (đơn vị tiền)": "sai"
+},
+{
+"读书 (dúshū) = bên kia": "sai",
+"读书 (dúshū) = rạp chiếu phim": "sai",
+"读书 (dúshū) = đọc sách; đi học": "dung",
+"读书 (dúshū) = ở đây": "sai"
+},
+{
+"写 (xiě) = học tập": "sai",
+"写 (xiě) = viết": "dung",
+"写 (xiě) = xin chào": "sai",
+"写 (xiě) = cơm": "sai"
+},
+{
+"汉语 (Hànyǔ) = tan làm": "sai",
+"汉语 (Hànyǔ) = tiếng Hán, tiếng Trung": "dung",
+"汉语 (Hànyǔ) = những cái nào": "sai",
+"汉语 (Hànyǔ) = câu hỏi; vấn đề": "sai"
+},
+{
+"汉字 (Hànzì) = cơm, bữa ăn": "sai",
+"汉字 (Hànzì) = chơi": "sai",
+"汉字 (Hànzì) = chữ Hán": "dung",
+"汉字 (Hànzì) = gặp": "sai"
+},
+{
+"中文 (Zhōngwén) = nghe thấy": "sai",
+"中文 (Zhōngwén) = hai": "sai",
+"中文 (Zhōngwén) = tiếng Trung": "dung",
+"中文 (Zhōngwén) = con gái": "sai"
+},
+{
+"字 (zì) = đồng (tiền, khẩu ngữ); miếng": "sai",
+"字 (zì) = năm": "sai",
+"字 (zì) = đi": "sai",
+"字 (zì) = chữ": "dung"
+},
+{
+"书 (shū) = có một số": "sai",
+"书 (shū) = quen, quen biết": "sai",
+"书 (shū) = sách": "dung",
+"书 (shū) = nó (đồ vật, con vật)": "sai"
+},
+{
+"问题 (wèntí) = ngoài": "sai",
+"问题 (wèntí) = những cái nào": "sai",
+"问题 (wèntí) = cô ấy, bà ấy": "sai",
+"问题 (wèntí) = câu hỏi; vấn đề": "dung"
+},
+{
+"工作 (gōngzuò) = công việc; làm việc": "dung",
+"工作 (gōngzuò) = đến": "sai",
+"工作 (gōngzuò) = trung học": "sai",
+"工作 (gōngzuò) = hơi, có chút": "sai"
+},
+{
+"公司 (gōngsī) = bên, phía": "sai",
+"公司 (gōngsī) = những cái kia": "sai",
+"公司 (gōngsī) = công ty": "dung",
+"公司 (gōngsī) = cơm, bữa ăn": "sai"
+},
+{
+"上班 (shàngbān) = thầy giáo, cô giáo": "sai",
+"上班 (shàngbān) = đi làm": "dung",
+"上班 (shàngbān) = nhé, đi (trợ từ)": "sai",
+"上班 (shàngbān) = tiếng, giờ đồng hồ": "sai"
+},
+{
+"下班 (xiàbān) = sau": "sai",
+"下班 (xiàbān) = tan làm": "dung",
+"下班 (xiàbān) = bên kia": "sai",
+"下班 (xiàbān) = đẹp, hay (để xem)": "sai"
+},
+{
+"事 (shì) = đứa trẻ, con": "sai",
+"事 (shì) = miệng; (lượng từ đếm người trong nhà)": "sai",
+"事 (shì) = thế nào, sao": "sai",
+"事 (shì) = việc": "dung"
+},
+{
+"东西 (dōngxi) = ai": "sai",
+"东西 (dōngxi) = người": "sai",
+"东西 (dōngxi) = đồ vật": "dung",
+"东西 (dōngxi) = đi khám bệnh": "sai"
+},
+{
+"衣服 (yīfu) = sữa bò": "sai",
+"衣服 (yīfu) = ở, tại; đang": "sai",
+"衣服 (yīfu) = quần áo": "dung",
+"衣服 (yīfu) = bà, quý cô": "sai"
+},
+{
+"椅子 (yǐzi) = gặp": "sai",
+"椅子 (yǐzi) = cái ghế": "dung",
+"椅子 (yǐzi) = ai": "sai",
+"椅子 (yǐzi) = bánh bao": "sai"
+},
+{
+"桌子 (zhuōzi) = nhà, gia đình": "sai",
+"桌子 (zhuōzi) = bán": "sai",
+"桌子 (zhuōzi) = đồng (đơn vị tiền)": "sai",
+"桌子 (zhuōzi) = cái bàn": "dung"
+},
+{
+"电脑 (diànnǎo) = năm nay": "sai",
+"电脑 (diànnǎo) = bữa tối": "sai",
+"电脑 (diànnǎo) = máy tính": "dung",
+"电脑 (diànnǎo) = bạn trai": "sai"
+},
+{
+"电话 (diànhuà) = các bạn": "sai",
+"电话 (diànhuà) = mời; xin (lịch sự)": "sai",
+"电话 (diànhuà) = điện thoại": "dung",
+"电话 (diànhuà) = đi làm": "sai"
+},
+{
+"手机 (shǒujī) = điện thoại di động": "dung",
+"手机 (shǒujī) = tám": "sai",
+"手机 (shǒujī) = bữa tối": "sai",
+"手机 (shǒujī) = con trai": "sai"
+},
+{
+"电视 (diànshì) = một": "sai",
+"电视 (diànshì) = tivi": "dung",
+"电视 (diànshì) = bạn, anh, chị": "sai",
+"电视 (diànshì) = chiếc, việc (lượng từ)": "sai"
+},
+{
+"打电话 (dǎ diànhuà) = gọi điện thoại": "dung",
+"打电话 (dǎ diànhuà) = vui": "sai",
+"打电话 (dǎ diànhuà) = một nửa, rưỡi": "sai",
+"打电话 (dǎ diànhuà) = buổi sáng": "sai"
+},
+{
+"买 (mǎi) = học sinh": "sai",
+"买 (mǎi) = các bạn": "sai",
+"买 (mǎi) = mua": "dung",
+"买 (mǎi) = đọc sách; đi học": "sai"
+},
+{
+"卖 (mài) = mặc": "sai",
+"卖 (mài) = hơi, có chút": "sai",
+"卖 (mài) = bán": "dung",
+"卖 (mài) = họ": "sai"
+},
+{
+"贵 (guì) = chơi": "sai",
+"贵 (guì) = chúng tôi, chúng ta": "sai",
+"贵 (guì) = đắt": "dung",
+"贵 (guì) = quả táo": "sai"
+},
+{
+"便宜 (piányi) = một số, một ít": "sai",
+"便宜 (piányi) = chúng nó": "sai",
+"便宜 (piányi) = giờ (mấy giờ); điểm": "sai",
+"便宜 (piányi) = rẻ": "dung"
+},
+{
+"穿 (chuān) = những cái nào": "sai",
+"穿 (chuān) = buổi sáng": "sai",
+"穿 (chuān) = tuần, thứ": "sai",
+"穿 (chuān) = mặc": "dung"
+},
+{
+"天气 (tiānqì) = hay, dễ nghe": "sai",
+"天气 (tiānqì) = thời tiết": "dung",
+"天气 (tiānqì) = rồi (trợ từ)": "sai",
+"天气 (tiānqì) = hai (dùng trước lượng từ)": "sai"
+},
+{
+"冷 (lěng) = học sinh": "sai",
+"冷 (lěng) = lạnh": "dung",
+"冷 (lěng) = gọi điện thoại": "sai",
+"冷 (lěng) = năm ngoái": "sai"
+},
+{
+"热 (rè) = con (lượng từ cho động vật)": "sai",
+"热 (rè) = ba": "sai",
+"热 (rè) = nóng": "dung",
+"热 (rè) = phim": "sai"
+},
+{
+"雨 (yǔ) = nói": "sai",
+"雨 (yǔ) = ngày (trong tháng); số": "sai",
+"雨 (yǔ) = mưa": "dung",
+"雨 (yǔ) = bạn trai": "sai"
+},
+{
+"下雨 (xià yǔ) = nghìn": "sai",
+"下雨 (xià yǔ) = trời mưa": "dung",
+"下雨 (xià yǔ) = buổi sáng sớm": "sai",
+"下雨 (xià yǔ) = Trung Quốc": "sai"
+},
+{
+"雪 (xuě) = cơm": "sai",
+"雪 (xuě) = đang": "sai",
+"雪 (xuě) = tuyết": "dung",
+"雪 (xuě) = gọi, tên là": "sai"
+},
+{
+"病 (bìng) = đi ngủ": "sai",
+"病 (bìng) = phim": "sai",
+"病 (bìng) = bệnh": "dung",
+"病 (bìng) = giờ (mấy giờ); điểm": "sai"
+},
+{
+"生病 (shēngbìng) = bạn bè": "sai",
+"生病 (shēngbìng) = bên, phía": "sai",
+"生病 (shēngbìng) = nước": "sai",
+"生病 (shēngbìng) = bị ốm": "dung"
+},
+{
+"看病 (kànbìng) = đi khám bệnh": "dung",
+"看病 (kànbìng) = bao nhiêu": "sai",
+"看病 (kànbìng) = ở đâu": "sai",
+"看病 (kànbìng) = hát": "sai"
+},
+{
+"医生 (yīshēng) = bác sĩ": "dung",
+"医生 (yīshēng) = ở, tại; đang": "sai",
+"医生 (yīshēng) = đọc sách; đi học": "sai",
+"医生 (yīshēng) = bên này": "sai"
+},
+{
+"医院 (yīyuàn) = những cái kia": "sai",
+"医院 (yīyuàn) = có thể": "sai",
+"医院 (yīyuàn) = bệnh viện": "dung",
+"医院 (yīyuàn) = có một số": "sai"
+},
+{
+"狗 (gǒu) = con chó": "dung",
+"狗 (gǒu) = tìm": "sai",
+"狗 (gǒu) = thế nào, ra sao": "sai",
+"狗 (gǒu) = ngoài": "sai"
+},
+{
+"猫 (māo) = bánh bao": "sai",
+"猫 (māo) = gọi, tên là": "sai",
+"猫 (māo) = thích": "sai",
+"猫 (māo) = con mèo": "dung"
+},
+{
+"电影 (diànyǐng) = ở đây": "sai",
+"电影 (diànyǐng) = mưa": "sai",
+"电影 (diànyǐng) = mặc": "sai",
+"电影 (diànyǐng) = phim": "dung"
+},
+{
+"电影院 (diànyǐngyuàn) = người": "sai",
+"电影院 (diànyǐngyuàn) = rạp chiếu phim": "dung",
+"电影院 (diànyǐngyuàn) = số không": "sai",
+"电影院 (diànyǐngyuàn) = tuần, thứ": "sai"
+},
+{
+"歌 (gē) = bác sĩ": "sai",
+"歌 (gē) = có thể, được phép": "sai",
+"歌 (gē) = bài hát": "dung",
+"歌 (gē) = nam": "sai"
+},
+{
+"唱 (chàng) = hoa quả": "sai",
+"唱 (chàng) = hát": "dung",
+"唱 (chàng) = một vài, những": "sai",
+"唱 (chàng) = chủ nhật": "sai"
+},
+{
+"玩 (wán) = mua": "sai",
+"玩 (wán) = Trung Quốc": "sai",
+"玩 (wán) = chơi": "dung",
+"玩 (wán) = hai": "sai"
+},
+{
+"好玩儿 (hǎowánr) = vui, thú vị": "dung",
+"好玩儿 (hǎowánr) = trường học": "sai",
+"好玩儿 (hǎowánr) = năm sau": "sai",
+"好玩儿 (hǎowánr) = ở đâu": "sai"
+},
+{
+"好看 (hǎokàn) = đẹp, hay (để xem)": "dung",
+"好看 (hǎokàn) = ngồi; đi (xe, tàu)": "sai",
+"好看 (hǎokàn) = cho, đưa": "sai",
+"好看 (hǎokàn) = uống": "sai"
+},
+{
+"好听 (hǎotīng) = cơm, bữa ăn": "sai",
+"好听 (hǎotīng) = đứa trẻ, con": "sai",
+"好听 (hǎotīng) = hay, dễ nghe": "dung",
+"好听 (hǎotīng) = cơm": "sai"
+},
+{
+"喜欢 (xǐhuan) = đi làm": "sai",
+"喜欢 (xǐhuan) = buổi tối": "sai",
+"喜欢 (xǐhuan) = thích": "dung",
+"喜欢 (xǐhuan) = đi khám bệnh": "sai"
+},
+{
+"爱 (ài) = còn, vẫn": "sai",
+"爱 (ài) = nào": "sai",
+"爱 (ài) = thời tiết": "sai",
+"爱 (ài) = yêu": "dung"
+},
+{
+"我 (wǒ) = bệnh": "sai",
+"我 (wǒ) = tôi": "dung",
+"我 (wǒ) = đi khám bệnh": "sai",
+"我 (wǒ) = đi": "sai"
+},
+{
+"我们 (wǒmen) = thời tiết": "sai",
+"我们 (wǒmen) = việc": "sai",
+"我们 (wǒmen) = chúng tôi, chúng ta": "dung",
+"我们 (wǒmen) = mười": "sai"
+},
+{
+"你 (nǐ) = bạn, anh, chị": "dung",
+"你 (nǐ) = ngủ": "sai",
+"你 (nǐ) = ông, ngài; chồng": "sai",
+"你 (nǐ) = lên lớp, vào học": "sai"
+},
+{
+"你们 (nǐmen) = các bạn": "dung",
+"你们 (nǐmen) = con gái": "sai",
+"你们 (nǐmen) = Trung Quốc": "sai",
+"你们 (nǐmen) = đừng khách sáo, không có gì": "sai"
+},
+{
+"您 (nín) = gặp": "sai",
+"您 (nín) = cô ấy, bà ấy": "sai",
+"您 (nín) = nóng": "sai",
+"您 (nín) = ngài, ông, bà (kính trọng)": "dung"
+},
+{
+"他 (tā) = bạn gái": "sai",
+"他 (tā) = tiệm, cửa hàng": "sai",
+"他 (tā) = mẹ": "sai",
+"他 (tā) = anh ấy, ông ấy": "dung"
+},
+{
+"他们 (tāmen) = học tập": "sai",
+"他们 (tāmen) = họ": "dung",
+"他们 (tāmen) = to, lớn": "sai",
+"他们 (tāmen) = đồng (đơn vị tiền)": "sai"
+},
+{
+"她 (tā) = ở, tại; đang": "sai",
+"她 (tā) = học": "sai",
+"她 (tā) = cô ấy, bà ấy": "dung",
+"她 (tā) = ngài, ông, bà (kính trọng)": "sai"
+},
+{
+"她们 (tāmen) = xem, nhìn": "sai",
+"她们 (tāmen) = phút; xu": "sai",
+"她们 (tāmen) = chủ nhật": "sai",
+"她们 (tāmen) = họ (nữ)": "dung"
+},
+{
+"它 (tā) = nó (đồ vật, con vật)": "dung",
+"它 (tā) = một": "sai",
+"它 (tā) = cái, chiếc (lượng từ chung)": "sai",
+"它 (tā) = cái gì": "sai"
+},
+{
+"它们 (tāmen) = mời; xin (lịch sự)": "sai",
+"它们 (tāmen) = thích": "sai",
+"它们 (tāmen) = đi": "sai",
+"它们 (tāmen) = chúng nó": "dung"
+},
+{
+"这 (zhè) = nhé, đi (trợ từ)": "sai",
+"这 (zhè) = có cái, có người": "sai",
+"这 (zhè) = này, đây": "dung",
+"这 (zhè) = đi ngủ": "sai"
+},
+{
+"这个 (zhège) = bạn trai": "sai",
+"这个 (zhège) = mọi người": "sai",
+"这个 (zhège) = đừng khách sáo, không có gì": "sai",
+"这个 (zhège) = cái này": "dung"
+},
+{
+"这些 (zhèxiē) = bên ngoài": "sai",
+"这些 (zhèxiē) = phút; xu": "sai",
+"这些 (zhèxiē) = (hậu tố số nhiều chỉ người)": "sai",
+"这些 (zhèxiē) = những cái này": "dung"
+},
+{
+"这里 (zhèlǐ) = năm nay": "sai",
+"这里 (zhèlǐ) = ở đây": "dung",
+"这里 (zhèlǐ) = ngài, ông, bà (kính trọng)": "sai",
+"这里 (zhèlǐ) = bữa sáng": "sai"
+},
+{
+"这儿 (zhèr) = mở; lái": "sai",
+"这儿 (zhèr) = ở đây (khẩu ngữ)": "dung",
+"这儿 (zhèr) = một": "sai",
+"这儿 (zhèr) = viết": "sai"
+},
+{
+"那 (nà) = kia, đó": "dung",
+"那 (nà) = bận": "sai",
+"那 (nà) = nhìn thấy": "sai",
+"那 (nà) = không sao, không có việc gì": "sai"
+},
+{
+"那个 (nàge) = nào": "sai",
+"那个 (nàge) = món ăn; rau": "sai",
+"那个 (nàge) = cái kia": "dung",
+"那个 (nàge) = mười": "sai"
+},
+{
+"那些 (nàxiē) = những cái kia": "dung",
+"那些 (nàxiē) = phòng": "sai",
+"那些 (nàxiē) = ngày": "sai",
+"那些 (nàxiē) = người nhà": "sai"
+},
+{
+"那里 (nàlǐ) = ở đó": "dung",
+"那里 (nàlǐ) = em nhỏ, các bé": "sai",
+"那里 (nàlǐ) = đến, tới": "sai",
+"那里 (nàlǐ) = cũng": "sai"
+},
+{
+"那儿 (nàr) = nhà, gia đình": "sai",
+"那儿 (nàr) = lên lớp, vào học": "sai",
+"那儿 (nàr) = trăm": "sai",
+"那儿 (nàr) = ở đó (khẩu ngữ)": "dung"
+},
+{
+"有的 (yǒude) = phút; xu": "sai",
+"有的 (yǒude) = ngoài": "sai",
+"有的 (yǒude) = có cái, có người": "dung",
+"有的 (yǒude) = bữa trưa": "sai"
+},
+{
+"有些 (yǒuxiē) = trên; lên": "sai",
+"有些 (yǒuxiē) = có một số": "dung",
+"有些 (yǒuxiē) = tan làm": "sai",
+"有些 (yǒuxiē) = bệnh viện": "sai"
+},
+{
+"谁 (shéi) = trong": "sai",
+"谁 (shéi) = chị gái": "sai",
+"谁 (shéi) = ai": "dung",
+"谁 (shéi) = kia, đó": "sai"
+},
+{
+"什么 (shénme) = ban ngày": "sai",
+"什么 (shénme) = đang": "sai",
+"什么 (shénme) = cái gì": "dung",
+"什么 (shénme) = tám": "sai"
+},
+{
+"哪 (nǎ) = một chút": "sai",
+"哪 (nǎ) = buổi sáng sớm": "sai",
+"哪 (nǎ) = nào": "dung",
+"哪 (nǎ) = đồng (đơn vị tiền)": "sai"
+},
+{
+"哪个 (nǎge) = em gái": "sai",
+"哪个 (nǎge) = ngày mai": "sai",
+"哪个 (nǎge) = bạn bè": "sai",
+"哪个 (nǎge) = cái nào": "dung"
+},
+{
+"哪里 (nǎlǐ) = nóng": "sai",
+"哪里 (nǎlǐ) = ở đâu": "dung",
+"哪里 (nǎlǐ) = hai": "sai",
+"哪里 (nǎlǐ) = bạn gái": "sai"
+},
+{
+"哪儿 (nǎr) = bên, phía": "sai",
+"哪儿 (nǎr) = đồng (đơn vị tiền)": "sai",
+"哪儿 (nǎr) = ở đâu (khẩu ngữ)": "dung",
+"哪儿 (nǎr) = con mèo": "sai"
+},
+{
+"哪些 (nǎxiē) = con gái": "sai",
+"哪些 (nǎxiē) = nghìn": "sai",
+"哪些 (nǎxiē) = những cái nào": "dung",
+"哪些 (nǎxiē) = sinh viên": "sai"
+},
+{
+"几 (jǐ) = mấy": "dung",
+"几 (jǐ) = bài học, tiết học": "sai",
+"几 (jǐ) = cuốn, quyển": "sai",
+"几 (jǐ) = bữa tối": "sai"
+},
+{
+"怎么 (zěnme) = mua": "sai",
+"怎么 (zěnme) = thế nào, sao": "dung",
+"怎么 (zěnme) = lái xe": "sai",
+"怎么 (zěnme) = bố": "sai"
+},
+{
+"怎么样 (zěnmeyàng) = câu hỏi; vấn đề": "sai",
+"怎么样 (zěnmeyàng) = thế nào, ra sao": "dung",
+"怎么样 (zěnmeyàng) = trời mưa": "sai",
+"怎么样 (zěnmeyàng) = có thể": "sai"
+},
+{
+"是 (shì) = kia, đó": "sai",
+"是 (shì) = em gái": "sai",
+"是 (shì) = ngài, ông, bà (kính trọng)": "sai",
+"是 (shì) = là": "dung"
+},
+{
+"有 (yǒu) = đang": "sai",
+"有 (yǒu) = có": "dung",
+"有 (yǒu) = bận": "sai",
+"有 (yǒu) = ông, ngài; chồng": "sai"
+},
+{
+"没有 (méiyǒu) = không? (trợ từ nghi vấn)": "sai",
+"没有 (méiyǒu) = sinh viên": "sai",
+"没有 (méiyǒu) = không có; chưa": "dung",
+"没有 (méiyǒu) = ban ngày": "sai"
+},
+{
+"叫 (jiào) = không sao, không có gì": "sai",
+"叫 (jiào) = gọi, tên là": "dung",
+"叫 (jiào) = sinh viên": "sai",
+"叫 (jiào) = nam": "sai"
+},
+{
+"看 (kàn) = xem, nhìn": "dung",
+"看 (kàn) = muốn; nghĩ, nhớ": "sai",
+"看 (kàn) = cảm thấy": "sai",
+"看 (kàn) = mì sợi": "sai"
+},
+{
+"看见 (kànjiàn) = học sinh": "sai",
+"看见 (kànjiàn) = nhìn thấy": "dung",
+"看见 (kànjiàn) = phút; xu": "sai",
+"看见 (kànjiàn) = thì sao? (trợ từ)": "sai"
+},
+{
+"听 (tīng) = buổi trưa": "sai",
+"听 (tīng) = một vài, những": "sai",
+"听 (tīng) = quen, quen biết": "sai",
+"听 (tīng) = nghe": "dung"
+},
+{
+"听见 (tīngjiàn) = rẻ": "sai",
+"听见 (tīngjiàn) = nghe thấy": "dung",
+"听见 (tīngjiàn) = đi làm": "sai",
+"听见 (tīngjiàn) = thứ (số thứ tự)": "sai"
+},
+{
+"说 (shuō) = nói": "dung",
+"说 (shuō) = anh trai": "sai",
+"说 (shuō) = bệnh": "sai",
+"说 (shuō) = nó (đồ vật, con vật)": "sai"
+},
+{
+"说话 (shuōhuà) = rất": "sai",
+"说话 (shuōhuà) = nói chuyện": "dung",
+"说话 (shuōhuà) = biết (làm gì); sẽ": "sai",
+"说话 (shuōhuà) = cái này": "sai"
+},
+{
+"问 (wèn) = mới": "sai",
+"问 (wèn) = ngày (trong tháng); số": "sai",
+"问 (wèn) = ở đâu (khẩu ngữ)": "sai",
+"问 (wèn) = hỏi": "dung"
+},
+{
+"找 (zhǎo) = ai": "sai",
+"找 (zhǎo) = to, lớn": "sai",
+"找 (zhǎo) = tìm": "dung",
+"找 (zhǎo) = phút": "sai"
+},
+{
+"想 (xiǎng) = tàu hỏa": "sai",
+"想 (xiǎng) = nhé, đi (trợ từ)": "sai",
+"想 (xiǎng) = muốn; nghĩ, nhớ": "dung",
+"想 (xiǎng) = cái kia": "sai"
+},
+{
+"要 (yào) = muốn, cần": "dung",
+"要 (yào) = bên ngoài": "sai",
+"要 (yào) = cho, đưa": "sai",
+"要 (yào) = những cái nào": "sai"
+},
+{
+"觉得 (juéde) = phút": "sai",
+"觉得 (juéde) = đi làm": "sai",
+"觉得 (juéde) = cảm thấy": "dung",
+"觉得 (juéde) = bên, phía": "sai"
+},
+{
+"知道 (zhīdào) = đi làm": "sai",
+"知道 (zhīdào) = trứng gà": "sai",
+"知道 (zhīdào) = máy bay": "sai",
+"知道 (zhīdào) = biết": "dung"
+},
+{
+"认识 (rènshi) = quen, quen biết": "dung",
+"认识 (rènshi) = con mèo": "sai",
+"认识 (rènshi) = thời gian": "sai",
+"认识 (rènshi) = quả táo": "sai"
+},
+{
+"会 (huì) = ở đây (khẩu ngữ)": "sai",
+"会 (huì) = quả táo": "sai",
+"会 (huì) = trường học": "sai",
+"会 (huì) = biết (làm gì); sẽ": "dung"
+},
+{
+"能 (néng) = trung học": "sai",
+"能 (néng) = ăn": "sai",
+"能 (néng) = có thể": "dung",
+"能 (néng) = rạp chiếu phim": "sai"
+},
+{
+"可以 (kěyǐ) = Trung Quốc": "sai",
+"可以 (kěyǐ) = có thể, được phép": "dung",
+"可以 (kěyǐ) = hay, dễ nghe": "sai",
+"可以 (kěyǐ) = kia, đó": "sai"
+},
+{
+"给 (gěi) = năm nay": "sai",
+"给 (gěi) = tôi": "sai",
+"给 (gěi) = tàu hỏa": "sai",
+"给 (gěi) = cho, đưa": "dung"
+},
+{
+"开 (kāi) = họ (nữ)": "sai",
+"开 (kāi) = mở; lái": "dung",
+"开 (kāi) = rồi (trợ từ)": "sai",
+"开 (kāi) = những cái này": "sai"
+},
+{
+"做 (zuò) = làm": "dung",
+"做 (zuò) = ngày": "sai",
+"做 (zuò) = sủi cảo": "sai",
+"做 (zuò) = nào": "sai"
+},
+{
+"见 (jiàn) = cuốn, quyển": "sai",
+"见 (jiàn) = gặp": "dung",
+"见 (jiàn) = cô ấy, bà ấy": "sai",
+"见 (jiàn) = trước": "sai"
+},
+{
+"起床 (qǐchuáng) = nó (đồ vật, con vật)": "sai",
+"起床 (qǐchuáng) = bên kia": "sai",
+"起床 (qǐchuáng) = thức dậy": "dung",
+"起床 (qǐchuáng) = nghe thấy": "sai"
+},
+{
+"睡 (shuì) = đi làm": "sai",
+"睡 (shuì) = cơm": "sai",
+"睡 (shuì) = đi ngủ": "sai",
+"睡 (shuì) = ngủ": "dung"
+},
+{
+"睡觉 (shuìjiào) = bên kia": "sai",
+"睡觉 (shuìjiào) = người nhà": "sai",
+"睡觉 (shuìjiào) = đi ngủ": "dung",
+"睡觉 (shuìjiào) = đồng (đơn vị tiền)": "sai"
+},
+{
+"休息 (xiūxi) = ngủ": "sai",
+"休息 (xiūxi) = nghỉ ngơi": "dung",
+"休息 (xiūxi) = gọi điện thoại": "sai",
+"休息 (xiūxi) = chiếc, việc (lượng từ)": "sai"
+},
+{
+"大 (dà) = to, lớn": "dung",
+"大 (dà) = gọi, tên là": "sai",
+"大 (dà) = tạm biệt": "sai",
+"大 (dà) = làm": "sai"
+},
+{
+"小 (xiǎo) = cái nào": "sai",
+"小 (xiǎo) = nhỏ": "dung",
+"小 (xiǎo) = nấu cơm": "sai",
+"小 (xiǎo) = các bạn": "sai"
+},
+{
+"多 (duō) = nhiều": "dung",
+"多 (duō) = xe": "sai",
+"多 (duō) = rẻ": "sai",
+"多 (duō) = nữ": "sai"
+},
+{
+"少 (shǎo) = ít": "dung",
+"少 (shǎo) = xin hỏi": "sai",
+"少 (shǎo) = mọi người": "sai",
+"少 (shǎo) = bảy": "sai"
+},
+{
+"好 (hǎo) = tốt, hay": "dung",
+"好 (hǎo) = đi": "sai",
+"好 (hǎo) = con (lượng từ cho động vật)": "sai",
+"好 (hǎo) = và": "sai"
+},
+{
+"新 (xīn) = nhỏ": "sai",
+"新 (xīn) = nước, quốc gia": "sai",
+"新 (xīn) = mới": "dung",
+"新 (xīn) = hát": "sai"
+},
+{
+"高兴 (gāoxìng) = tuần, thứ": "sai",
+"高兴 (gāoxìng) = vui": "dung",
+"高兴 (gāoxìng) = bốn": "sai",
+"高兴 (gāoxìng) = nước": "sai"
+},
+{
+"漂亮 (piàoliang) = bán": "sai",
+"漂亮 (piàoliang) = đẹp": "dung",
+"漂亮 (piàoliang) = năm ngoái": "sai",
+"漂亮 (piàoliang) = ngài, ông, bà (kính trọng)": "sai"
+},
+{
+"忙 (máng) = bận": "dung",
+"忙 (máng) = là": "sai",
+"忙 (máng) = hiệu sách": "sai",
+"忙 (máng) = đắt": "sai"
+},
+{
+"早 (zǎo) = này, đây": "sai",
+"早 (zǎo) = xe": "sai",
+"早 (zǎo) = sớm": "dung",
+"早 (zǎo) = bánh mì": "sai"
+},
+{
+"晚 (wǎn) = muộn": "dung",
+"晚 (wǎn) = học": "sai",
+"晚 (wǎn) = mặc": "sai",
+"晚 (wǎn) = sau": "sai"
+},
+{
+"对 (duì) = đúng": "dung",
+"对 (duì) = trăm": "sai",
+"对 (duì) = lạnh": "sai",
+"对 (duì) = cái này": "sai"
+},
+{
+"很 (hěn) = đang": "sai",
+"很 (hěn) = (hậu tố số nhiều chỉ người)": "sai",
+"很 (hěn) = rất": "dung",
+"很 (hěn) = trăm": "sai"
+},
+{
+"太 (tài) = cảm ơn": "sai",
+"太 (tài) = mời; xin (lịch sự)": "sai",
+"太 (tài) = quá": "dung",
+"太 (tài) = ở, tại; đang": "sai"
+},
+{
+"非常 (fēicháng) = nhé, đi (trợ từ)": "sai",
+"非常 (fēicháng) = chiếc, việc (lượng từ)": "sai",
+"非常 (fēicháng) = vô cùng": "dung",
+"非常 (fēicháng) = bên kia": "sai"
+},
+{
+"都 (dōu) = tivi": "sai",
+"都 (dōu) = đều": "dung",
+"都 (dōu) = tiếng, giờ đồng hồ": "sai",
+"都 (dōu) = cái gì": "sai"
+},
+{
+"也 (yě) = rất": "sai",
+"也 (yě) = cũng": "dung",
+"也 (yě) = tan học": "sai",
+"也 (yě) = một nửa, rưỡi": "sai"
+},
+{
+"还 (hái) = ít": "sai",
+"还 (hái) = cái kia": "sai",
+"还 (hái) = chín": "sai",
+"还 (hái) = còn, vẫn": "dung"
+},
+{
+"再 (zài) = lại, nữa": "dung",
+"再 (zài) = cô ấy, bà ấy": "sai",
+"再 (zài) = trong": "sai",
+"再 (zài) = đi": "sai"
+},
+{
+"真 (zhēn) = (hậu tố số nhiều chỉ người)": "sai",
+"真 (zhēn) = còn, vẫn": "sai",
+"真 (zhēn) = thật": "dung",
+"真 (zhēn) = nghe thấy": "sai"
+},
+{
+"不 (bù) = biết": "sai",
+"不 (bù) = bên, phía": "sai",
+"不 (bù) = buổi trưa": "sai",
+"不 (bù) = không": "dung"
+},
+{
+"不要 (búyào) = đừng": "dung",
+"不要 (búyào) = cảm thấy": "sai",
+"不要 (búyào) = thế nào, ra sao": "sai",
+"不要 (búyào) = không": "sai"
+},
+{
+"正在 (zhèngzài) = đang": "dung",
+"正在 (zhèngzài) = bảy": "sai",
+"正在 (zhèngzài) = cô ấy, bà ấy": "sai",
+"正在 (zhèngzài) = này, đây": "sai"
+},
+{
+"有点儿 (yǒudiǎnr) = bạn gái": "sai",
+"有点儿 (yǒudiǎnr) = em trai": "sai",
+"有点儿 (yǒudiǎnr) = hơi, có chút": "dung",
+"有点儿 (yǒudiǎnr) = bố": "sai"
+},
+{
+"一下 (yíxià) = một chút, thử (làm gì)": "dung",
+"一下 (yíxià) = con gái": "sai",
+"一下 (yíxià) = năm sau": "sai",
+"一下 (yíxià) = nói": "sai"
+},
+{
+"的 (de) = của (trợ từ)": "dung",
+"的 (de) = thứ (số thứ tự)": "sai",
+"的 (de) = ngày (trong tháng); số": "sai",
+"的 (de) = cái bàn": "sai"
+},
+{
+"了 (le) = rồi (trợ từ)": "dung",
+"了 (le) = nấu cơm": "sai",
+"了 (le) = nhỏ": "sai",
+"了 (le) = đều": "sai"
+},
+{
+"吗 (ma) = đều": "sai",
+"吗 (ma) = bên kia": "sai",
+"吗 (ma) = nó (đồ vật, con vật)": "sai",
+"吗 (ma) = không? (trợ từ nghi vấn)": "dung"
+},
+{
+"呢 (ne) = thì sao? (trợ từ)": "dung",
+"呢 (ne) = đắt": "sai",
+"呢 (ne) = yêu": "sai",
+"呢 (ne) = muốn; nghĩ, nhớ": "sai"
+},
+{
+"吧 (ba) = điện thoại di động": "sai",
+"吧 (ba) = có thể, được phép": "sai",
+"吧 (ba) = nhé, đi (trợ từ)": "dung",
+"吧 (ba) = bữa tối": "sai"
+},
+{
+"和 (hé) = đi học": "sai",
+"和 (hé) = và": "dung",
+"和 (hé) = chữ": "sai",
+"和 (hé) = nước": "sai"
+},
+{
+"在 (zài) = người": "sai",
+"在 (zài) = ở, tại; đang": "dung",
+"在 (zài) = hay, dễ nghe": "sai",
+"在 (zài) = đều": "sai"
+}
+]
