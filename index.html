@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Từ vựng HSK 1</title>
-<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
+<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, xem hoạt hình thứ tự nét và tập viết từng chữ, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK 1">
 <meta name="theme-color" content="#a3141c">
@@ -83,6 +83,22 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 .sync{font-size:13px;color:var(--mute)}
 .ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+.wbtn{margin-top:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.wbtn svg,.row button svg.pen{width:18px;height:18px}
+.row{grid-template-columns:minmax(56px,auto) minmax(0,1fr) 44px 44px}
+.row .zh{white-space:nowrap;font-size:24px}
+#sheet{position:fixed;inset:0;background:rgba(20,5,6,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#sheet[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sh h2{margin:0;font-size:20px}.sh .py{color:var(--mute)}
+.boxes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.box{text-align:center;font-size:13px;color:var(--mute)}
+.box div{width:var(--s);height:var(--s);border:1px solid var(--line);border-radius:10px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23d9a5a8' stroke-dasharray='3 3' stroke-width='.6'%3E%3Cpath d='M50 0V100M0 50H100M0 0L100 100M100 0L0 100'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;touch-action:none}
+.box div.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts button{border:0;border-radius:12px;min-height:48px;font-weight:700;background:var(--soft);color:var(--ink)}
+.acts .primary{background:var(--red);color:#fff}
+#wmsg{text-align:center;min-height:24px;font-size:15px;margin-bottom:10px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
 </style>
 </head>
@@ -131,6 +147,19 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
     <p class="note">Danh sách từ theo đề cương HSK 3.0 cấp 1 (bản 2025, 300 từ). 17 từ đã học ở tuần 1 được xếp lên đầu. Phát âm dùng giọng tiếng Trung có sẵn trên điện thoại.</p>
   </section>
 </main>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
+  <div class="sh">
+    <h2 id="wt" class="zh"></h2><div class="py" id="wp"></div>
+    <div class="boxes" id="boxes"></div>
+    <div id="wmsg"></div>
+    <div class="acts">
+      <button id="wplay" class="primary">Xem lại nét</button>
+      <button id="wquiz">Tập viết</button>
+      <button id="wclose">Đóng</button>
+    </div>
+  </div>
+</div>
+<script src="hanzi-writer.min.js"></script>
 <script>
 {
 const RAW=`#Chào hỏi
@@ -501,6 +530,8 @@ function streak(){let n=0,d=day();if(!S.log[d])d--;while(S.log[d]){n++;d--}$('st
 
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
+const PEN='<svg class="pen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+
 function render(){counts();const st=$('stage');
   if(!queue.length){cur=null;
     const all=ORDER.length,known=Object.keys(S.cards).length;
@@ -520,7 +551,8 @@ function render(){counts();const st=$('stage');
 }
 function flip(){if(shown||!cur)return;shown=true;const w=BY[cur.h],m=S.set.mode;
   $('back').className='ans';
-  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`);
+  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button>`;
+  $('wr').addEventListener('click',e=>{e.stopPropagation();openW(w)});
   $('tip').remove();$('flip').hidden=true;
   const c=S.cards[cur.h];
   $('rate').innerHTML=LBL.map((l,g)=>`<button class="r${g}" data-g="${g}">${l}<small>${ivTxt(nextIv(c,g))}</small></button>`).join('');
@@ -534,7 +566,7 @@ function answer(g){if(!cur||!shown)return;const it=queue.shift();
   if(g==0)queue.splice(Math.min(queue.length,3),0,{h:it.h,n:0});
   render()}
 $('stage').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)answer(+b.dataset.g)});
-addEventListener('keydown',e=>{if($('learn').hidden||e.target.matches('input,select'))return;
+addEventListener('keydown',e=>{if(!$('sheet').hidden||$('learn').hidden||e.target.matches('input,select'))return;
   if(e.key==' '||e.key=='Enter'){if(!shown){e.preventDefault();flip()}}
   else if('1234'.includes(e.key)&&e.key)answer(+e.key-1)});
 
@@ -551,9 +583,41 @@ function dotOf(h){const c=S.cards[h];if(!c)return 0;return c.i>=21?3:c.i>=3?2:1}
 function list(){const q=$('q').value.trim().toLowerCase();const nq=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const f=w=>!q||w.h.includes(q)||w.m.toLowerCase().includes(q)||w.p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(nq);
   $('list').innerHTML=TOPICS.map(t=>{const ws=W.filter(w=>w.t==t&&f(w));if(!ws.length)return'';
-    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><div class="zh">${esc(w.h)}</div><div><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div></div><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
+    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><div class="zh">${esc(w.h)}</div><div><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div></div><button data-w="${esc(w.h)}" aria-label="Cách viết ${esc(w.h)}">${PEN}</button><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
 $('q').addEventListener('input',list);
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w])});
+
+// ===== cách viết =====
+let SD=null,writers=[],wq=0,wword=null,lastFocus=null;
+const loadStrokes=()=>SD||(SD=fetch('strokes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{SD=null;throw e}));
+function wcol(){const dk=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!='light'||document.documentElement.dataset.theme=='dark';return dk?{s:'#ff8a8f',o:'#4a2a2d',h:'#f2b705'}:{s:'#a3141c',o:'#e6d3d4',h:'#c76a00'}}
+function openW(w){if(!w)return;wword=w;lastFocus=document.activeElement;
+  $('wt').textContent=w.h;$('wp').textContent=w.p+' · '+w.m;$('wmsg').textContent='';
+  const cs=[...w.h].filter(c=>/[\u4e00-\u9fff]/.test(c));
+  const sz=Math.min(cs.length>2?110:150,Math.floor((Math.min(innerWidth,640)-60)/cs.length));
+  $('boxes').innerHTML=cs.map((c,i)=>`<div class="box"><div id="wb${i}" style="--s:${sz}px"></div><span id="wn${i}"></span></div>`).join('');
+  $('sheet').hidden=false;$('wplay').focus();
+  if(typeof HanziWriter=='undefined'){$('wmsg').textContent='Chưa tải được phần hướng dẫn viết, bạn thử lại khi có mạng nhé.';return}
+  $('wmsg').textContent='Đang tải nét chữ...';
+  loadStrokes().then(d=>{if(wword!==w)return;$('wmsg').textContent='';const k=wcol();
+    writers=cs.map((c,i)=>{$('wb'+i).style.setProperty('--s',sz+'px');const n=d[c]?.strokes?.length;$('wn'+i).textContent=n?n+' nét':'';
+      return HanziWriter.create('wb'+i,c,{width:sz,height:sz,padding:6,showOutline:true,showCharacter:false,strokeColor:k.s,outlineColor:k.o,highlightColor:k.h,drawingColor:k.s,strokeAnimationSpeed:1,delayBetweenStrokes:250,charDataLoader:(ch,ok,bad)=>d[ch]?ok(d[ch]):bad()})});
+    play()}).catch(()=>{$('wmsg').textContent='Chưa tải được nét chữ, bạn thử lại khi có mạng nhé.'})}
+async function play(){const w=wword;stopQ();$('wmsg').textContent='Xem thứ tự nét...';
+  for(const x of writers){x.hideCharacter();}
+  for(const x of writers){if(wword!==w||$('sheet').hidden)return;try{await x.animateCharacter()}catch(e){}}
+  if(wword===w)$('wmsg').textContent='Bấm "Tập viết" để tự viết theo từng nét.'}
+function stopQ(){writers.forEach((x,i)=>{try{x.cancelQuiz()}catch(e){}$('wb'+i)?.classList.remove('on')})}
+function quiz(i=0){stopQ();if(i>=writers.length){$('wmsg').textContent='Giỏi lắm! Bạn đã viết xong cả từ.';return}
+  const x=writers[i];$('wb'+i).classList.add('on');x.hideCharacter();x.hideOutline?.();x.showOutline();
+  $('wmsg').textContent=writers.length>1?`Viết chữ thứ ${i+1}: vẽ từng nét vào ô`:'Vẽ từng nét vào ô, sai 3 lần sẽ có gợi ý';
+  x.quiz({showHintAfterMisses:3,onComplete:r=>{$('wb'+i).classList.remove('on');$('wmsg').textContent=r.totalMistakes?`Xong, sai ${r.totalMistakes} lần.`:'Chính xác!';setTimeout(()=>{if(writers[i]===x)quiz(i+1)},900)}})}
+function closeW(){stopQ();writers=[];wword=null;$('sheet').hidden=true;$('boxes').innerHTML='';lastFocus?.focus?.()}
+$('wplay').addEventListener('click',play);
+$('wquiz').addEventListener('click',()=>quiz(0));
+$('wclose').addEventListener('click',closeW);
+$('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeW()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('sheet').hidden)closeW()},true);
 
 // ===== thống kê =====
 function stats(){const n=ORDER.length,lv=[0,0,0,0];ORDER.forEach(h=>lv[dotOf(h)]++);
