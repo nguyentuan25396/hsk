@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
-<style>
+<style>[hidden]{display:none!important}
 :root{color-scheme:light dark;--red:#a3141c;--red2:#7d0e15;--gold:#f2b705;--bg:light-dark(#ffffff,#16090a);--card:light-dark(#ffffff,#251214);--ink:light-dark(#1c1012,#f6ecec);--mute:light-dark(#6d5a5c,#c2a9ab);--line:light-dark(#ecdcdc,#3e2427);--soft:light-dark(#fbf1f1,#2d1618)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -202,7 +202,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 </header>
 <main>
   <section id="learn">
-    <div class="bar" id="study">
+    <div class="bar" id="study" hidden>
       <button class="pill" data-st="srs" aria-pressed="true">Ôn theo lịch</button>
       <button class="pill" data-st="pick" aria-pressed="false">Từ tự chọn</button>
     </div>
@@ -231,10 +231,10 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
     <h3 style="margin:22px 0 4px">Lượt ôn 7 ngày qua</h3>
     <div class="week" id="week"></div>
     <div class="set">
-      <label for="newPer">Số từ mới mỗi ngày</label>
-      <select id="newPer"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
-      <label for="topic">Học từ mới theo chủ đề</label>
-      <select id="topic"></select>
+      <label for="newPer" hidden>Số từ mới mỗi ngày</label>
+      <select id="newPer" hidden><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+      <label for="topic" hidden>Học từ mới theo chủ đề</label>
+      <select id="topic" hidden></select>
       <label for="srcSel">Loại giọng</label>
       <select id="srcSel"><option value="ai">Giọng AI tự nhiên (khuyên dùng)</option><option value="os">Giọng có sẵn của máy</option></select>
       <label for="voiceSel">Giọng của máy (khi mất mạng hoặc chọn ở trên)</label>
@@ -621,7 +621,7 @@ let queue=[],cur=null,shown=false,newToday=0;
 function introducedToday(){return Object.values(S.cards).filter(c=>c.f==day()).length}
 let pickQ=null;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const isPick=()=>S.set.study=='pick';
+const isPick=()=>true;
 function newRound(){pickQ=shuf(S.pick.filter(h=>BY[h])).map(h=>({h,n:0}))}
 function build(){if(isPick()){if(!pickQ)newRound();queue=pickQ;return}const t=day();
   const due=ORDER.filter(h=>S.cards[h]&&S.cards[h].d<=t).sort((a,b)=>S.cards[a].d-S.cards[b].d);
