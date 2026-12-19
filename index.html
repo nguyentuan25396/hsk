@@ -28,8 +28,8 @@ header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-
 .top h1{font-size:20px;margin:0;flex:1;line-height:1.2}
 .top h1 span{display:block;font-size:13px;font-weight:400;opacity:.85}
 .streak{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
-nav{max-width:640px;margin:10px auto 0;display:flex}
-nav button{flex:1;font-size:15px;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;min-height:44px;border-bottom:3px solid transparent;font-weight:500}
+nav{max-width:640px;margin:10px auto 0;display:flex;gap:6px;padding:0 6px}
+nav button{flex:auto;font-size:13.5px;white-space:nowrap;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;min-height:44px;border-bottom:3px solid transparent;font-weight:500}
 nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
 main{max-width:640px;margin:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 section[hidden]{display:none}
@@ -112,6 +112,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .more{font-size:13px;color:var(--red);font-weight:500}
 .ytw{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlist{display:flex;gap:8px;overflow-x:auto;margin:-6px -16px 8px;padding:2px 16px 6px;scrollbar-width:none}.vlist button{flex:none;border:1px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;min-height:38px;white-space:nowrap}
+.gg{margin:18px 0 8px;font-size:15px;color:var(--red)}.gp{background:var(--card);border-radius:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.gp summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}.gp summary::after{content:"+";color:var(--mute)}.gp[open] summary::after{content:"–"}.gp .gb{padding:0 14px 14px;display:grid;gap:8px}.gf{background:var(--soft);border-left:4px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:15px}.ge{font-size:14px;line-height:1.5}
 .feed{height:calc(100dvh - 200px);overflow-y:auto;scroll-snap-type:y mandatory;margin:-16px -16px 0;padding:0 12px}
 .ep{scroll-snap-align:start;min-height:calc(100dvh - 200px);display:flex;flex-direction:column;padding:12px 0;gap:10px}
 .ep h3{margin:0;font-size:17px}.ep h3 span{color:var(--mute);font-weight:400;font-size:14px}
@@ -197,6 +198,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
   <nav role="tablist">
     <button role="tab" id="t-learn" aria-selected="true" data-v="learn">Học</button>
     <button role="tab" id="t-words" aria-selected="false" data-v="words">Từ vựng</button>
+    <button role="tab" id="t-gram" aria-selected="false" data-v="gram">Ngữ pháp</button>
     <button role="tab" id="t-video" aria-selected="false" data-v="video">Video</button>
     <button role="tab" id="t-exam" aria-selected="false" data-v="exam">Thi thử</button>
     <button role="tab" id="t-stats" aria-selected="false" data-v="stats">Tiến độ</button>
@@ -220,6 +222,9 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
     <div class="pickbar" id="pickbar"><span id="pkn"></span><button class="ghost" id="pk10">Chọn 10 từ tiếp</button><button class="primary" id="pkgo">Học</button></div>
     <input type="search" id="q" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa" aria-label="Tìm từ">
     <div class="list" id="list"></div>
+  </section>
+  <section id="gram" hidden>
+    <div id="gramList"><p class="sync">Đang tải ngữ pháp...</p></div>
   </section>
   <section id="video" hidden>
     <div class="vlist" id="vlist"></div>
@@ -790,6 +795,8 @@ function scene(k,bg){const g='<rect x="0" y="232" width="360" height="68" fill="
   return`<svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" fill="${bg}"/>${d}${g}${props}<g class="mover" id="mvb"><g class="ch" data-w="b" transform="translate(110 236)">${baoSVG()}${EXTRAS}</g></g><g class="mover" id="mvm"><g class="ch" data-w="m" transform="translate(${k=='phone'?300:255} 236)">${meoSVG()}${EXTRAS}</g></g></svg>`}
 let VD=null,epTok=0,epCur=-1,unlocked=false,obs=null;
 const YT=[{id:'4tpzqsnNNrw',n:'我的朋友 Bạn tôi',cc:'vi',t:'Truyện nghe HSK 1–2 · 我的朋友 Bạn tôi',h:'Phụ đề tiếng Việt tự bật. Muốn tắt hoặc đổi sang tiếng Anh thì bấm nút CC trong video. Vuốt lên để xem tiếp'},{id:'jt4C4cQ7BeI',n:'Doraemon',t:'Phim: Doraemon · Ngôi nhà biến thành Robot',h:'Phụ đề có sẵn trong video. Vuốt lên để xem tiếp'},{id:'24Oj4bOACk0',n:'Shadowing HSK 1',list:'PLN7MEvFrgspUfsYuGJord_LVV9gp-L1bZ',t:'Shadowing HSK 1 · Ông lão ấy là ai',h:'Danh sách 11 bài, bấm biểu tượng danh sách trong video để chọn bài khác. Vuốt lên để xem tiếp'}];
+let GR=null;function gram(){if(GR)return;fetch('grammar.json').then(r=>r.json()).then(d=>{GR=d;let n=0;
+  $('gramList').innerHTML='<p class="sync">Ngữ pháp HSK 1, '+d.reduce((a,g)=>a+g.p.length,0)+' điểm. Bấm vào từng mục để xem.</p>'+d.map(g=>`<h3 class="gg">${esc(g.g)}</h3>`+g.p.map(p=>`<details class="gp"><summary>${++n}. ${esc(p.t)}</summary><div class="gb"><div class="gf zh">${esc(p.f)}</div><div class="ge">${esc(p.e)}</div>${p.x.map(([z,py,v])=>`<div class="ex"><div><div class="z zh">${esc(z)}</div><div class="p">${esc(py)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button></div>`).join('')}</div></details>`).join('')).join('')}).catch(()=>{$('gramList').innerHTML='<p class="sync">Chưa tải được, bạn thử lại khi có mạng nhé.</p>'})}
 function feed(){if(VD)return;fetch('videos.json').then(r=>r.json()).then(d=>{VD=d;
   $('feed').innerHTML=YT.map(y=>`<article class="ep yt"><h3>${y.t} <span>· YouTube</span></h3><div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0&playsinline=1${y.list?'&list='+y.list:''}${y.cc?'&cc_load_policy=1&cc_lang_pref='+y.cc+'&hl='+y.cc:''}" title="${y.t}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="hint2">${y.h}</div></article>`).join('')+d.map((e,i)=>`<article class="ep" data-i="${i}"><h3>Tập ${i+1}: ${esc(e.t)} <span>· Bánh Bao và Mèo Miu</span></h3><div class="stage" id="st${i}" data-p="">${scene(e.s,e.bg)}<button class="playb" aria-label="Phát tập ${i+1}">${PLAY}</button></div><div class="sub" id="sb${i}"><div class="who">Bấm vào hình để xem</div><div class="z zh"></div><div class="p"></div><div class="v"></div></div><div class="chips">${e.words.map(w=>`<button class="zh" data-s="${esc(w)}" title="${esc(BY[w]?.m||'')}">${esc(w)}</button>`).join('')}</div><div class="hint2">${i<d.length-1?'Vuốt lên để xem tập tiếp':'Hết rồi! Tập mới sẽ có sau.'}</div></article>`).join('');
   $('vlist').innerHTML=[...YT.map(y=>y.n),...d.map((e,i)=>'Tập '+(i+1)+': '+e.t)].map((t,k)=>`<button data-j="${k}">${esc(t)}</button>`).join('');
@@ -902,8 +909,8 @@ $('srcSel').addEventListener('change',e=>{S.set.src=e.target.value;save();speak(
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.set.mode=b.dataset.m;save();syncSet();render()});
 
 function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));
-  for(const s of['learn','words','video','exam','stats'])$(s).hidden=s!=v;
-  if(v!='video')stopEp();if(v!='exam')stopX();if(v=='video')feed();if(v=='exam')examHome();
+  for(const s of['learn','words','gram','video','exam','stats'])$(s).hidden=s!=v;
+  if(v!='video')stopEp();if(v!='exam')stopX();if(v=='video')feed();if(v=='gram')gram();if(v=='exam')examHome();
   if(v=='words'){list();pickUI()}if(v=='stats')stats();if(v=='learn'){build();render()}}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)view(b.dataset.v)});
 
