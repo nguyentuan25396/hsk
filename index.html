@@ -192,7 +192,9 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
       <select id="newPer"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
       <label for="topic">Học từ mới theo chủ đề</label>
       <select id="topic"></select>
-      <label for="voiceSel">Giọng đọc</label>
+      <label for="srcSel">Loại giọng</label>
+      <select id="srcSel"><option value="ai">Giọng AI tự nhiên (khuyên dùng)</option><option value="os">Giọng có sẵn của máy</option></select>
+      <label for="voiceSel">Giọng của máy (khi mất mạng hoặc chọn ở trên)</label>
       <div style="display:flex;gap:8px"><select id="voiceSel" style="flex:1"><option value="">Tự chọn giọng tốt nhất</option></select><button class="ghost" id="vtest" type="button">Nghe thử</button></div>
       <label for="rateSel">Tốc độ đọc</label>
       <select id="rateSel"><option value="0.6">Rất chậm</option><option value="0.75">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select>
@@ -649,7 +651,15 @@ function pickVoice(){const vs=speechSynthesis.getVoices();ZH=vs.filter(v=>/^(zh|
   const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document;
   $('vhint').textContent=!ZH.length?'Máy này chưa có giọng tiếng Trung.':(ios?'Muốn giọng hay hơn trên iPhone: vào Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói > Tiếng Trung (Trung Quốc đại lục), tải giọng có chữ "Nâng cao" hoặc "Cao cấp", rồi mở lại app và chọn ở đây.':'Có '+ZH.length+' giọng tiếng Trung trên máy này. Giọng có chữ Natural hoặc Online thường nghe tự nhiên nhất.')}
 if('speechSynthesis'in window){pickVoice();speechSynthesis.addEventListener?.('voiceschanged',pickVoice)}
-function speak(t){
+let AUD=null;const player=new Audio();player.preload='auto';
+fetch('audio/index.json').then(r=>r.ok?r.json():null).then(j=>{AUD=j}).catch(()=>{});
+const useAI=()=>S.set.src!='os';
+function fileFor(t,who){return useAI()&&AUD?AUD[(who||'w')+'|'+t]:null}
+function playFile(f){return new Promise((res,rej)=>{try{speechSynthesis.cancel()}catch(e){}
+  player.onended=()=>res();player.onerror=()=>rej();player.src='audio/f/'+f;player.playbackRate=Math.min(1.3,Math.max(.6,(+S.set.rate||.75)/.75));
+  const p=player.play();if(p)p.catch(rej)})}
+function speak(t,who){const f=fileFor(t,who);if(f){playFile(f).catch(()=>speakOS(t));return}speakOS(t)}
+function speakOS(t){
   if('speechSynthesis'in window&&(voice||!tts)){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=+S.set.rate||.8;speechSynthesis.speak(u);return}catch(e){}}
   tts?.speak(t,{language:'zh-CN',rate:Math.max(.7,+S.set.rate||.8)}).catch(()=>{})}
 
@@ -717,11 +727,12 @@ function feed(){if(VD)return;fetch('videos.json').then(r=>r.json()).then(d=>{VD=
   obs=new IntersectionObserver(es=>{for(const x of es){const i=+x.target.dataset.i;if(x.isIntersecting&&x.intersectionRatio>.6){if(unlocked&&epCur!==i)playEp(i)}else if(epCur===i)stopEp()}},{root:$('feed'),threshold:[.6]});
   document.querySelectorAll('.ep').forEach(a=>obs.observe(a))}).catch(()=>{$('feed').innerHTML='<p class="sync">Chưa tải được video, bạn thử lại khi có mạng nhé.</p>'})}
 $('feed').addEventListener('click',e=>{const c=e.target.closest('.chips [data-s]');if(c){speak(c.dataset.s);return}const st=e.target.closest('.stage');if(!st)return;const i=+st.id.slice(2);unlocked=true;if(epCur===i&&st.classList.contains('on')){stopEp()}else playEp(i)});
-function say(t,pitch){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};const tm=setTimeout(fin,Math.max(1600,[...t].length*520/(+S.set.rate||.8)));
+function say(t,pitch,who){const f=fileFor(t,who);if(f)return playFile(f).catch(()=>say2(t,pitch));return say2(t,pitch)}
+function say2(t,pitch){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};const tm=setTimeout(fin,Math.max(1600,[...t].length*520/(+S.set.rate||.8)));
   if(!('speechSynthesis'in window)){return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/……/g,'，'));u.lang='zh-CN';if(voice)u.voice=voice;u.rate=+S.set.rate||.8;u.pitch=pitch;u.onend=()=>setTimeout(fin,150);u.onerror=fin;speechSynthesis.speak(u)}catch(e){}})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function resetSt(i){const st=$('st'+i);if(!st)return;st.dataset.p='';st.classList.remove('on');st.querySelectorAll('.ch').forEach(c=>c.className.baseVal='ch');st.querySelectorAll('.mover').forEach(m=>m.style.transform='')}
-function stopEp(){epTok++;try{speechSynthesis.cancel()}catch(e){}if(epCur>=0)resetSt(epCur);epCur=-1}
+function stopEp(){epTok++;try{speechSynthesis.cancel();player.pause()}catch(e){}if(epCur>=0)resetSt(epCur);epCur=-1}
 async function playEp(i){stopEp();const tok=epTok,e=VD[i],st=$('st'+i),sb=$('sb'+i);epCur=i;resetSt(i);st.classList.add('on');
   const props=new Set();
   for(const l of e.l){if(tok!==epTok)return;
@@ -732,7 +743,7 @@ async function playEp(i){stopEp();const tok=epTok,e=VD[i],st=$('st'+i),sb=$('sb'
     if(l.a=='peek')$('mvm').style.transform=l.w=='m'?'translateX(-'+(e.s=='phone'?120:60)+'px)':'';
     ch.classList.add('talk');if(['wave','shock','sleep','hungry','phone'].includes(l.a))ch.classList.add(l.a);
     if(l.a=='phone')other.classList.add('phone');
-    await say(l.z,CH[l.w].pitch);if(tok!==epTok)return;
+    await say(l.z,CH[l.w].pitch,l.w);if(tok!==epTok)return;
     ch.classList.remove('talk');
     if(l.a=='run'){(l.w=='b'?$('mvb'):$('mvm')).style.transform=`translateX(${l.w=='b'?-260:260}px)`;await wait(900)}
     await wait(450)}
@@ -750,14 +761,15 @@ function stats(){const n=ORDER.length,lv=[0,0,0,0];ORDER.forEach(h=>lv[dotOf(h)]
   $('week').innerHTML=days.map(k=>{const v=S.log[k]||0,dt=new Date(k*864e5);return`<div><span>${v||''}</span><i style="height:${v/mx*80}%"></i>${wd[dt.getUTCDay()]}</div>`}).join('');
 }
 $('topic').innerHTML='<option value="">Tất cả, theo thứ tự lộ trình</option>'+TOPICS.map(t=>`<option>${esc(t)}</option>`).join('');
-function syncSet(){$('rateSel').value=String(S.set.rate||0.75);$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
+function syncSet(){$('srcSel').value=S.set.src||'ai';$('rateSel').value=String(S.set.rate||0.75);$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
   document.querySelectorAll('#modes .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.set.mode))}
 $('newPer').addEventListener('change',e=>{S.set.newPer=+e.target.value;save();build()});
 $('topic').addEventListener('change',e=>{S.set.topic=e.target.value;save();build()});
 $('auto').addEventListener('change',e=>{S.set.auto=+e.target.value;save()});
-$('voiceSel').addEventListener('change',e=>{S.set.voice=e.target.value;voice=ZH.find(v=>v.voiceURI==S.set.voice)||ZH[0]||null;save();speak('你好，我是你的汉语老师。')});
+$('voiceSel').addEventListener('change',e=>{S.set.voice=e.target.value;voice=ZH.find(v=>v.voiceURI==S.set.voice)||ZH[0]||null;save();speakOS('你好，我是你的汉语老师。')});
 $('rateSel').addEventListener('change',e=>{S.set.rate=+e.target.value;save();speak('你好，我是你的汉语老师。')});
 $('vtest').addEventListener('click',()=>speak('你好，我是你的汉语老师。'));
+$('srcSel').addEventListener('change',e=>{S.set.src=e.target.value;save();speak('你好，我是你的汉语老师。')});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.set.mode=b.dataset.m;save();syncSet();render()});
 
 function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));
