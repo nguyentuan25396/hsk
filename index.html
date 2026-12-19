@@ -151,6 +151,11 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
       <select id="newPer"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
       <label for="topic">Học từ mới theo chủ đề</label>
       <select id="topic"></select>
+      <label for="voiceSel">Giọng đọc</label>
+      <div style="display:flex;gap:8px"><select id="voiceSel" style="flex:1"><option value="">Tự chọn giọng tốt nhất</option></select><button class="ghost" id="vtest" type="button">Nghe thử</button></div>
+      <label for="rateSel">Tốc độ đọc</label>
+      <select id="rateSel"><option value="0.6">Rất chậm</option><option value="0.75">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select>
+      <p class="sync" id="vhint"></p>
       <label for="auto">Tự đọc khi lật thẻ</label>
       <select id="auto"><option value="1">Có</option><option value="0">Không</option></select>
     </div>
@@ -503,7 +508,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=(d=new Date())=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
 const KEY='hsk1-vocab-v1';
-let S={cards:{},log:{},set:{mode:'zh',newPer:10,topic:'',auto:1}};
+let S={cards:{},log:{},set:{mode:'zh',newPer:10,topic:'',auto:1,voice:'',rate:0.75}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s,set:{...S.set,...s.set}}}catch(e){}
 
 let db=null,docRef=null,syncT=null;
@@ -590,11 +595,22 @@ addEventListener('keydown',e=>{if(!$('sheet').hidden||$('learn').hidden||e.targe
 
 // ===== phát âm =====
 let voice=null,tts=null;
-function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}
+// chấm điểm giọng: ưu tiên giọng tự nhiên, nâng cao, giọng đại lục
+function vscore(v){const n=v.name+' '+v.voiceURI;let k=0;
+  if(/zh[-_]CN/i.test(v.lang))k+=50;else if(/zh[-_](TW|HK)/i.test(v.lang))k+=10;
+  if(/natural|neural|online/i.test(n))k+=40;if(/premium/i.test(n))k+=35;if(/enhanced|siri/i.test(n))k+=30;
+  if(/google/i.test(n))k+=25;if(/xiaoxiao|yunxi|xiaoyi|tingting|lili|yu-?shu|li-?mu/i.test(n))k+=8;
+  if(/compact|eloquence/i.test(n))k-=20;return k}
+let ZH=[];
+function pickVoice(){const vs=speechSynthesis.getVoices();ZH=vs.filter(v=>/^(zh|cmn)/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a));
+  voice=ZH.find(v=>v.voiceURI==S.set.voice)||ZH[0]||null;
+  const sel=$('voiceSel');if(sel){sel.innerHTML='<option value="">Tự chọn giọng tốt nhất'+(ZH[0]?' ('+esc(ZH[0].name)+')':'')+'</option>'+ZH.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');sel.value=ZH.some(v=>v.voiceURI==S.set.voice)?S.set.voice:''}
+  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document;
+  $('vhint').textContent=!ZH.length?'Máy này chưa có giọng tiếng Trung.':(ios?'Muốn giọng hay hơn trên iPhone: vào Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói > Tiếng Trung (Trung Quốc đại lục), tải giọng có chữ "Nâng cao" hoặc "Cao cấp", rồi mở lại app và chọn ở đây.':'Có '+ZH.length+' giọng tiếng Trung trên máy này. Giọng có chữ Natural hoặc Online thường nghe tự nhiên nhất.')}
 if('speechSynthesis'in window){pickVoice();speechSynthesis.addEventListener?.('voiceschanged',pickVoice)}
 function speak(t){
-  if('speechSynthesis'in window&&(voice||!tts)){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.8;speechSynthesis.speak(u);return}catch(e){}}
-  tts?.speak(t,{language:'zh-CN',rate:.8}).catch(()=>{})}
+  if('speechSynthesis'in window&&(voice||!tts)){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=+S.set.rate||.8;speechSynthesis.speak(u);return}catch(e){}}
+  tts?.speak(t,{language:'zh-CN',rate:Math.max(.7,+S.set.rate||.8)}).catch(()=>{})}
 
 // ===== danh sách từ =====
 function dotOf(h){const c=S.cards[h];if(!c)return 0;return c.i>=21?3:c.i>=3?2:1}
@@ -650,11 +666,14 @@ function stats(){const n=ORDER.length,lv=[0,0,0,0];ORDER.forEach(h=>lv[dotOf(h)]
   $('week').innerHTML=days.map(k=>{const v=S.log[k]||0,dt=new Date(k*864e5);return`<div><span>${v||''}</span><i style="height:${v/mx*80}%"></i>${wd[dt.getUTCDay()]}</div>`}).join('');
 }
 $('topic').innerHTML='<option value="">Tất cả, theo thứ tự lộ trình</option>'+TOPICS.map(t=>`<option>${esc(t)}</option>`).join('');
-function syncSet(){$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
+function syncSet(){$('rateSel').value=String(S.set.rate||0.75);$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
   document.querySelectorAll('#modes .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.set.mode))}
 $('newPer').addEventListener('change',e=>{S.set.newPer=+e.target.value;save();build()});
 $('topic').addEventListener('change',e=>{S.set.topic=e.target.value;save();build()});
 $('auto').addEventListener('change',e=>{S.set.auto=+e.target.value;save()});
+$('voiceSel').addEventListener('change',e=>{S.set.voice=e.target.value;voice=ZH.find(v=>v.voiceURI==S.set.voice)||ZH[0]||null;save();speak('你好，我是你的汉语老师。')});
+$('rateSel').addEventListener('change',e=>{S.set.rate=+e.target.value;save();speak('你好，我是你的汉语老师。')});
+$('vtest').addEventListener('click',()=>speak('你好，我是你的汉语老师。'));
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.set.mode=b.dataset.m;save();syncSet();render()});
 
 function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));
