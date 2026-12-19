@@ -645,7 +645,7 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 
 syncSet();build();render();
 
-if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();had=true})}
 // ===== đồng bộ tài khoản (nếu có) =====
 (async()=>{try{
   const C=window.claude;if(!C?.use)return;
