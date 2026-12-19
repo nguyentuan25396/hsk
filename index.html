@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Từ vựng HSK 1</title>
-<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, xem hoạt hình thứ tự nét và tập viết từng chữ, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
+<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, xem câu ví dụ, xem hoạt hình thứ tự nét và tập viết từng chữ, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK 1">
 <meta name="theme-color" content="#a3141c">
@@ -99,6 +99,17 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .acts button{border:0;border-radius:12px;min-height:48px;font-weight:700;background:var(--soft);color:var(--ink)}
 .acts .primary{background:var(--red);color:#fff}
 #wmsg{text-align:center;min-height:24px;font-size:15px;margin-bottom:10px}
+.exs{width:100%;text-align:start;margin-top:14px;display:grid;gap:8px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.ex .z{font-size:19px;line-height:1.35}.ex .z b{color:var(--red)}
+:root[data-theme=dark] .ex .z b{color:#ff8a8f}
+.ex .p{font-size:13px;color:var(--mute)}.ex .v{font-size:14px}
+.ex button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--red);display:grid;place-items:center}
+.ex button svg{width:18px;height:18px}
+.row .t{cursor:pointer}
+.rx{grid-column:1/-1;padding-bottom:4px}
+.rx .exs{margin-top:2px}
+.more{font-size:13px;color:var(--red);font-weight:500}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
 </style>
 </head>
@@ -532,6 +543,12 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 
 const PEN='<svg class="pen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
 
+let EX=null;const loadEx=()=>EX||(EX=fetch('examples.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{EX=null;throw e}));
+loadEx().catch(()=>{});
+function exHTML(h,list){if(!list?.length)return'';const e=esc(h);
+  return list.map(([z,p,v])=>`<div class="ex"><div><div class="z zh">${esc(z).split(e).join('<b>'+e+'</b>')}</div><div class="p">${esc(p)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button></div>`).join('')}
+function fillEx(el,h){loadEx().then(d=>{if(el.isConnected)el.innerHTML=exHTML(h,d[h])}).catch(()=>{if(el.isConnected)el.innerHTML='<div class="v">Chưa tải được câu ví dụ.</div>'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
 function render(){counts();const st=$('stage');
   if(!queue.length){cur=null;
     const all=ORDER.length,known=Object.keys(S.cards).length;
@@ -551,7 +568,8 @@ function render(){counts();const st=$('stage');
 }
 function flip(){if(shown||!cur)return;shown=true;const w=BY[cur.h],m=S.set.mode;
   $('back').className='ans';
-  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button>`;
+  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button><div class="exs" id="exs"></div>`;
+  fillEx($('exs'),w.h);
   $('wr').addEventListener('click',e=>{e.stopPropagation();openW(w)});
   $('tip').remove();$('flip').hidden=true;
   const c=S.cards[cur.h];
@@ -583,9 +601,10 @@ function dotOf(h){const c=S.cards[h];if(!c)return 0;return c.i>=21?3:c.i>=3?2:1}
 function list(){const q=$('q').value.trim().toLowerCase();const nq=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const f=w=>!q||w.h.includes(q)||w.m.toLowerCase().includes(q)||w.p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(nq);
   $('list').innerHTML=TOPICS.map(t=>{const ws=W.filter(w=>w.t==t&&f(w));if(!ws.length)return'';
-    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><div class="zh">${esc(w.h)}</div><div><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div></div><button data-w="${esc(w.h)}" aria-label="Cách viết ${esc(w.h)}">${PEN}</button><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
+    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><div class="zh">${esc(w.h)}</div><div class="t" data-x="${esc(w.h)}"><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div><div class="more">Câu ví dụ</div></div><button data-w="${esc(w.h)}" aria-label="Cách viết ${esc(w.h)}">${PEN}</button><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
 $('q').addEventListener('input',list);
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w])});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w]);
+  const x=e.target.closest('[data-x]');if(x){const row=x.closest('.row'),n=row.nextElementSibling;if(n?.classList.contains('rx')){n.remove();x.querySelector('.more').textContent='Câu ví dụ';return}const d=document.createElement('div');d.className='rx';d.innerHTML='<div class="exs">Đang tải...</div>';row.after(d);x.querySelector('.more').textContent='Ẩn câu ví dụ';fillEx(d.firstChild,x.dataset.x)}});
 
 // ===== cách viết =====
 let SD=null,writers=[],wq=0,wword=null,lastFocus=null;
