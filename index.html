@@ -174,6 +174,15 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .score{text-align:center;padding:16px;background:var(--soft);border-radius:18px;margin:12px 0}
 .score b{font-size:52px;line-height:1;color:var(--red)}
 .score .sp{display:flex;justify-content:center;gap:18px;margin-top:8px;font-size:15px}
+.pickbar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 0 10px;flex-wrap:wrap}
+.pickbar span{flex:1;font-size:14px;color:var(--mute);min-width:120px}
+.row{grid-template-columns:40px minmax(48px,auto) minmax(0,1fr) 40px 40px}
+.row .ck{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:#fff;font-weight:700;padding:0}
+.row .ck[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.row .ck.kn[aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.two button{border:0;border-radius:14px;min-height:60px;font-weight:700;font-size:17px;color:#fff}
+.two .no{background:#b3261e}.two .yes{background:#2e7d32}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
 </style>
 </head>
@@ -193,15 +202,20 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 </header>
 <main>
   <section id="learn">
+    <div class="bar" id="study">
+      <button class="pill" data-st="srs" aria-pressed="true">Ôn theo lịch</button>
+      <button class="pill" data-st="pick" aria-pressed="false">Từ tự chọn</button>
+    </div>
     <div class="bar" id="modes">
       <button class="pill" data-m="zh" aria-pressed="true">Chữ → nghĩa</button>
       <button class="pill" data-m="vi" aria-pressed="false">Nghĩa → chữ</button>
       <button class="pill" data-m="ear" aria-pressed="false">Nghe → chữ</button>
     </div>
-    <div class="counts"><span><b id="c-new">0</b> mới</span><span><b id="c-due">0</b> cần ôn</span><span><b id="c-today">0</b> lượt hôm nay</span></div>
+    <div class="counts" id="cnt"><span><b id="c-new">0</b> mới</span><span><b id="c-due">0</b> cần ôn</span><span><b id="c-today">0</b> lượt hôm nay</span></div>
     <div id="stage"></div>
   </section>
   <section id="words" hidden>
+    <div class="pickbar" id="pickbar"><span id="pkn"></span><button class="ghost" id="pk10">Chọn 10 từ tiếp</button><button class="primary" id="pkgo">Học</button></div>
     <input type="search" id="q" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa" aria-label="Tìm từ">
     <div class="list" id="list"></div>
   </section>
@@ -580,13 +594,13 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=(d=new Date())=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
 const KEY='hsk1-vocab-v1';
-let S={cards:{},log:{},set:{mode:'zh',newPer:10,topic:'',auto:1,voice:'',rate:0.75}};
+let S={cards:{},log:{},pick:[],known:{},set:{study:'srs',mode:'zh',newPer:10,topic:'',auto:1,voice:'',rate:0.75}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s,set:{...S.set,...s.set}}}catch(e){}
 
 let db=null,docRef=null,syncT=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(docRef){clearTimeout(syncT);syncT=setTimeout(push,1500)}}
 async function push(){try{await docRef.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Tiến độ đã lưu vào tài khoản Claude, mở trên máy khác vẫn còn.'}catch(e){$('sync').textContent='Chưa lưu được lên tài khoản, tiến độ vẫn nằm trên máy này.'}}
-function merge(r){if(!r)return;for(const[h,c]of Object.entries(r.cards||{})){const m=S.cards[h];if(!m||(c.ts||0)>(m.ts||0))S.cards[h]=c}for(const[d,n]of Object.entries(r.log||{}))S.log[d]=Math.max(S.log[d]||0,n);if(r.set&&!Object.keys(S.cards).length)S.set={...S.set,...r.set}}
+function merge(r){if(!r)return;for(const[h,c]of Object.entries(r.cards||{})){const m=S.cards[h];if(!m||(c.ts||0)>(m.ts||0))S.cards[h]=c}for(const[d,n]of Object.entries(r.log||{}))S.log[d]=Math.max(S.log[d]||0,n);if(r.set&&!Object.keys(S.cards).length)S.set={...S.set,...r.set};for(const h of r.pick||[])if(!S.pick.includes(h))S.pick.push(h);for(const[h,t]of Object.entries(r.known||{}))if(!S.known[h])S.known[h]=t}
 
 // ===== lặp lại ngắt quãng =====
 const LBL=['Quên','Khó','Nhớ','Dễ'];
@@ -605,7 +619,11 @@ const ivTxt=n=>n==0?'< 10 phút':n==1?'1 ngày':n<30?n+' ngày':Math.round(n/30)
 
 let queue=[],cur=null,shown=false,newToday=0;
 function introducedToday(){return Object.values(S.cards).filter(c=>c.f==day()).length}
-function build(){const t=day();
+let pickQ=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const isPick=()=>S.set.study=='pick';
+function newRound(){pickQ=shuf(S.pick.filter(h=>BY[h])).map(h=>({h,n:0}))}
+function build(){if(isPick()){if(!pickQ)newRound();queue=pickQ;return}const t=day();
   const due=ORDER.filter(h=>S.cards[h]&&S.cards[h].d<=t).sort((a,b)=>S.cards[a].d-S.cards[b].d);
   const left=Math.max(0,S.set.newPer-introducedToday());
   const fresh=ORDER.filter(h=>!S.cards[h]&&(!S.set.topic||BY[h].t==S.set.topic)).slice(0,left);
@@ -613,7 +631,8 @@ function build(){const t=day();
   // trộn từ mới xen giữa từ ôn
   if(due.length&&fresh.length){const q=due.map(h=>({h,n:0}));fresh.forEach((h,i)=>q.splice(Math.min(q.length,(i+1)*3),0,{h,n:1}));queue=q}
 }
-function counts(){$('c-new').textContent=queue.filter(x=>x.n).length;$('c-due').textContent=queue.filter(x=>!x.n).length;$('c-today').textContent=S.log[day()]||0;streak()}
+function counts(){if(isPick()){const k=S.pick.filter(h=>S.known[h]).length;$('cnt').innerHTML=`<span><b>${queue.length}</b> còn trong vòng</span><span><b>${k}/${S.pick.length}</b> đã thuộc</span><span><b>${Object.keys(S.known).length}/300</b> tổng</span>`;streak();return}
+  if(!$('c-new'))$('cnt').innerHTML='<span><b id="c-new">0</b> mới</span><span><b id="c-due">0</b> cần ôn</span><span><b id="c-today">0</b> lượt hôm nay</span>';$('c-new').textContent=queue.filter(x=>x.n).length;$('c-due').textContent=queue.filter(x=>!x.n).length;$('c-today').textContent=S.log[day()]||0;streak()}
 function streak(){let n=0,d=day();if(!S.log[d])d--;while(S.log[d]){n++;d--}$('streak').textContent=n+' ngày liên tiếp'}
 
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
@@ -627,11 +646,17 @@ function exHTML(h,list){if(!list?.length)return'';const e=esc(h);
 function fillEx(el,h){loadEx().then(d=>{if(el.isConnected)el.innerHTML=exHTML(h,d[h])}).catch(()=>{if(el.isConnected)el.innerHTML='<div class="v">Chưa tải được câu ví dụ.</div>'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
 function render(){counts();const st=$('stage');
+  if(isPick()&&!queue.length){cur=null;const k=S.pick.filter(h=>S.known[h]).length,tot=Object.keys(S.known).length;
+    st.innerHTML=!S.pick.length?`<div class="done"><div class="zh">选</div><h2>Chưa chọn từ nào</h2><p>Đại ca chọn từ muốn học, mỗi lần khoảng 10 từ.</p><button class="primary" id="pk10b">Chọn 10 từ đầu tiên</button><br><button class="ghost" id="pkls" style="margin-top:10px">Tự chọn trong danh sách</button></div>`
+     :`<div class="done"><div class="zh">棒</div><h2>Xong một vòng!</h2><p>Kho đang học có ${S.pick.length} từ, đã thuộc ${k}. Tổng cộng đã thuộc ${tot}/300 từ.</p><button class="primary" id="pkagain">Học lại cả kho</button><br>${tot<300?'<button class="ghost" id="pk10b" style="margin-top:10px">Thêm 10 từ mới vào kho</button><br><button class="ghost" id="pkls" style="margin-top:10px">Tự chọn thêm từ</button>':'<p>Đại ca đã thuộc đủ 300 từ HSK 1!</p>'}</div>`;
+    $('pkagain')?.addEventListener('click',()=>{newRound();build();render()});
+    $('pk10b')?.addEventListener('click',()=>{pick10();newRound();build();render()});
+    $('pkls')?.addEventListener('click',()=>view('words'));return}
   if(!queue.length){cur=null;
     const all=ORDER.length,known=Object.keys(S.cards).length;
     st.innerHTML=`<div class="done"><div class="zh">好</div><h2>Xong phần hôm nay!</h2><p>Bạn đã gặp ${known}/${all} từ. Quay lại ngày mai để ôn đúng lúc sắp quên.</p>${known<all?'<button class="primary" id="more">Học thêm 5 từ mới</button>':''}</div>`;
     $('more')?.addEventListener('click',()=>{S.set.newPer+=5;$('newPer').value=S.set.newPer;save();build();render()});return}
-  cur=queue[0];shown=false;const w=BY[cur.h],m=S.set.mode;const isNew=cur.n?'Từ mới':'Ôn tập';
+  cur=queue[0];shown=false;const w=BY[cur.h],m=S.set.mode;const isNew=isPick()?(S.known[cur.h]?'Đã thuộc':'Đang học'):cur.n?'Từ mới':'Ôn tập';
   let front;
   if(m=='zh')front=`<div class="big zh">${esc(w.h)}</div>`;
   else if(m=='vi')front=`<div class="vi">${esc(w.m)}</div><div class="hint">${esc(w.t)}</div>`;
@@ -650,6 +675,7 @@ function flip(){if(shown||!cur)return;shown=true;const w=BY[cur.h],m=S.set.mode;
   $('wr').addEventListener('click',e=>{e.stopPropagation();openW(w)});
   $('tip').remove();$('flip').hidden=true;
   const c=S.cards[cur.h];
+  if(isPick())$('rate').innerHTML=`<div class="two" style="grid-column:1/-1"><button class="no" data-k="0">Chưa thuộc</button><button class="yes" data-k="1">Đã thuộc</button></div>`;else
   $('rate').innerHTML=LBL.map((l,g)=>`<button class="r${g}" data-g="${g}">${l}<small>${ivTxt(nextIv(c,g))}</small></button>`).join('');
   $('rate').hidden=false;
   if(S.set.auto==1&&m!='ear')speak(w.h);
@@ -660,10 +686,18 @@ function answer(g){if(!cur||!shown)return;const it=queue.shift();
   grade(it.h,g);
   if(g==0)queue.splice(Math.min(queue.length,3),0,{h:it.h,n:0});
   render()}
-$('stage').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)answer(+b.dataset.g)});
+$('stage').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)answer(+b.dataset.g);const k=e.target.closest('[data-k]');if(k)knowAns(+k.dataset.k)});
+function knowAns(y){if(!cur||!shown)return;const it=queue.shift();
+  if(y){S.known[it.h]=Date.now()}else{delete S.known[it.h];queue.splice(Math.min(queue.length,3),0,it)}
+  const d=day();S.log[d]=(S.log[d]||0)+1;save();render()}
+function pick10(){const nx=ORDER.filter(h=>!S.pick.includes(h)&&!S.known[h]).slice(0,10);S.pick.push(...nx);save();return nx.length}
+function pickUI(){const n=S.pick.length,k=S.pick.filter(h=>S.known[h]).length;if($('pkn'))$('pkn').textContent=`Kho đang học: ${n} từ (đã thuộc ${k}) · Tổng đã thuộc ${Object.keys(S.known).length}/300`}
+$('pk10').addEventListener('click',()=>{pick10();pickQ=null;list();pickUI()});
+$('pkgo').addEventListener('click',()=>{S.set.study='pick';pickQ=null;save();syncSet();view('learn')});
+$('study').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;S.set.study=b.dataset.st;save();syncSet();build();render()});
 addEventListener('keydown',e=>{if(!$('sheet').hidden||$('learn').hidden||e.target.matches('input,select'))return;
   if(e.key==' '||e.key=='Enter'){if(!shown){e.preventDefault();flip()}}
-  else if('1234'.includes(e.key)&&e.key)answer(+e.key-1)});
+  else if(isPick()&&(e.key=='1'||e.key=='2'))knowAns(+e.key-1);else if('1234'.includes(e.key)&&e.key)answer(+e.key-1)});
 
 // ===== phát âm =====
 let voice=null,tts=null;
@@ -697,9 +731,10 @@ function dotOf(h){const c=S.cards[h];if(!c)return 0;return c.i>=21?3:c.i>=3?2:1}
 function list(){const q=$('q').value.trim().toLowerCase();const nq=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const f=w=>!q||w.h.includes(q)||w.m.toLowerCase().includes(q)||w.p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(nq);
   $('list').innerHTML=TOPICS.map(t=>{const ws=W.filter(w=>w.t==t&&f(w));if(!ws.length)return'';
-    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><div class="zh">${esc(w.h)}</div><div class="t" data-x="${esc(w.h)}"><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div><div class="more">Câu ví dụ</div></div><button data-w="${esc(w.h)}" aria-label="Cách viết ${esc(w.h)}">${PEN}</button><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
+    return`<h3>${esc(t)} (${ws.length})</h3>`+ws.map(w=>`<div class="row"><button class="ck${S.known[w.h]?' kn':''}" data-pk="${esc(w.h)}" aria-pressed="${S.pick.includes(w.h)||!!S.known[w.h]}" aria-label="Chọn học ${esc(w.h)}">${S.known[w.h]?'✓':S.pick.includes(w.h)?'✓':''}</button><div class="zh">${esc(w.h)}</div><div class="t" data-x="${esc(w.h)}"><div class="py"><span class="dot d${dotOf(w.h)}"></span>${esc(w.p)}</div><div class="m">${esc(w.m)}</div><div class="more">Câu ví dụ</div></div><button data-w="${esc(w.h)}" aria-label="Cách viết ${esc(w.h)}">${PEN}</button><button data-s="${esc(w.h)}" aria-label="Phát âm ${esc(w.h)}">${SPK}</button></div>`).join('')}).join('')||'<p>Không tìm thấy từ nào.</p>'}
 $('q').addEventListener('input',list);
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w]);
+$('list').addEventListener('click',e=>{const pk=e.target.closest('[data-pk]');if(pk){const h=pk.dataset.pk,i=S.pick.indexOf(h);if(i<0){S.pick.push(h);pk.setAttribute('aria-pressed','true');pk.textContent='✓'}else{S.pick.splice(i,1);delete S.known[h];pk.setAttribute('aria-pressed','false');pk.textContent='';pk.classList.remove('kn')}pickQ=null;save();pickUI();return}
+  const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s);const p=e.target.closest('[data-w]');if(p)openW(BY[p.dataset.w]);
   const x=e.target.closest('[data-x]');if(x){const row=x.closest('.row'),n=row.nextElementSibling;if(n?.classList.contains('rx')){n.remove();x.querySelector('.more').textContent='Câu ví dụ';return}const d=document.createElement('div');d.className='rx';d.innerHTML='<div class="exs">Đang tải...</div>';row.after(d);x.querySelector('.more').textContent='Ẩn câu ví dụ';fillEx(d.firstChild,x.dataset.x)}});
 
 // ===== cách viết =====
@@ -849,7 +884,7 @@ function stats(){const n=ORDER.length,lv=[0,0,0,0];ORDER.forEach(h=>lv[dotOf(h)]
   $('week').innerHTML=days.map(k=>{const v=S.log[k]||0,dt=new Date(k*864e5);return`<div><span>${v||''}</span><i style="height:${v/mx*80}%"></i>${wd[dt.getUTCDay()]}</div>`}).join('');
 }
 $('topic').innerHTML='<option value="">Tất cả, theo thứ tự lộ trình</option>'+TOPICS.map(t=>`<option>${esc(t)}</option>`).join('');
-function syncSet(){$('srcSel').value=S.set.src||'ai';$('rateSel').value=String(S.set.rate||0.75);$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
+function syncSet(){document.querySelectorAll('#study .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st==(S.set.study||'srs')));$('srcSel').value=S.set.src||'ai';$('rateSel').value=String(S.set.rate||0.75);$('newPer').value=S.set.newPer;$('topic').value=S.set.topic;$('auto').value=S.set.auto;
   document.querySelectorAll('#modes .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.set.mode))}
 $('newPer').addEventListener('change',e=>{S.set.newPer=+e.target.value;save();build()});
 $('topic').addEventListener('change',e=>{S.set.topic=e.target.value;save();build()});
@@ -863,7 +898,7 @@ $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
 function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));
   for(const s of['learn','words','video','exam','stats'])$(s).hidden=s!=v;
   if(v!='video')stopEp();if(v!='exam')stopX();if(v=='video')feed();if(v=='exam')examHome();
-  if(v=='words')list();if(v=='stats')stats();if(v=='learn'){build();render()}}
+  if(v=='words'){list();pickUI()}if(v=='stats')stats();if(v=='learn'){build();render()}}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)view(b.dataset.v)});
 
 syncSet();build();render();
