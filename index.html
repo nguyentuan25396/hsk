@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Từ vựng HSK 1</title>
-<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, xem câu ví dụ, xem video hoạt hình ngắn có phụ đề, xem hoạt hình thứ tự nét và tập viết từng chữ, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
+<meta name="claude:search" content="Ứng dụng flashcard học từ vựng tiếng Trung HSK 3.0 cấp 1, giao diện tiếng Việt. Người học lật thẻ chữ Hán để xem pinyin và nghĩa, nghe phát âm, xem câu ví dụ, xem video hoạt hình ngắn có phụ đề, làm đề thi thử có chấm điểm, xem hoạt hình thứ tự nét và tập viết từng chữ, tự chấm mức nhớ và được hẹn ôn lại theo phương pháp lặp lại ngắt quãng, giống Anki. Có danh sách từ theo chủ đề và trang thống kê tiến độ.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSK 1">
 <meta name="theme-color" content="#a3141c">
@@ -29,7 +29,7 @@ header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-
 .top h1 span{display:block;font-size:13px;font-weight:400;opacity:.85}
 .streak{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
 nav{max-width:640px;margin:10px auto 0;display:flex}
-nav button{flex:1;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;min-height:44px;border-bottom:3px solid transparent;font-weight:500}
+nav button{flex:1;font-size:15px;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;min-height:44px;border-bottom:3px solid transparent;font-weight:500}
 nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
 main{max-width:640px;margin:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 section[hidden]{display:none}
@@ -147,6 +147,33 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .stage[data-p~=apple] .p-apple,.stage[data-p~=clock] .p-clock,.stage[data-p~=food] .p-food{opacity:1}
 .stage[data-p~=food] .p-food{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.ch *,.mover{animation:none!important;transition:none!important}}
+.xcard{background:var(--soft);border-radius:16px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px}
+.xcard div{flex:1}.xcard b{font-size:18px}.xcard small{display:block;color:var(--mute)}
+.xinfo{font-size:14px;color:var(--mute)}
+.xbar{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.xbar .tm{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;color:var(--red)}
+.xbar .pg{flex:1;font-size:14px;color:var(--mute)}
+.xpart{margin:18px 0 6px}.xpart h3{margin:0;color:var(--red);font-size:17px}.xpart p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.xq{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--card)}
+.xq .n{font-weight:700;margin-right:6px}
+.xq .z{font-size:22px}.xq .p{font-size:13px;color:var(--mute)}
+.xopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.xopts.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.xopts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:56px;padding:6px 4px;font-size:15px;line-height:1.2}
+.xopts button .pic{font-size:34px;display:block}
+.xopts button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.xopts button.ok{border-color:#2e7d32;background:rgba(46,125,50,.14)}
+.xopts button.bad{border-color:#b3261e;background:rgba(179,38,30,.14)}
+.xbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--soft);border-radius:12px;padding:10px;font-size:15px}
+.xbox .pic{font-size:30px}
+.xbox p{margin:0}.xbox small{color:var(--mute);display:block}
+.xplay{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--red);color:#fff;padding:8px 16px;min-height:44px;font-weight:700}
+.xplay svg{width:18px;height:18px}
+.xexp{margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.xexp .zh{font-size:17px}
+.score{text-align:center;padding:16px;background:var(--soft);border-radius:18px;margin:12px 0}
+.score b{font-size:52px;line-height:1;color:var(--red)}
+.score .sp{display:flex;justify-content:center;gap:18px;margin-top:8px;font-size:15px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
 </style>
 </head>
@@ -160,6 +187,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
     <button role="tab" id="t-learn" aria-selected="true" data-v="learn">Học</button>
     <button role="tab" id="t-words" aria-selected="false" data-v="words">Từ vựng</button>
     <button role="tab" id="t-video" aria-selected="false" data-v="video">Video</button>
+    <button role="tab" id="t-exam" aria-selected="false" data-v="exam">Thi thử</button>
     <button role="tab" id="t-stats" aria-selected="false" data-v="stats">Tiến độ</button>
   </nav>
 </header>
@@ -180,6 +208,7 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
   <section id="video" hidden>
     <div class="feed" id="feed"><p class="sync">Đang tải video...</p></div>
   </section>
+  <section id="exam" hidden><div id="exw"></div></section>
   <section id="stats" hidden>
     <div class="stats" id="sbox"></div>
     <h3 style="margin:22px 0 4px">Mức thuộc 300 từ</h3>
@@ -749,6 +778,65 @@ async function playEp(i){stopEp();const tok=epTok,e=VD[i],st=$('st'+i),sb=$('sb'
     await wait(450)}
   if(tok!==epTok)return;sb.querySelector('.who').textContent='Hết tập · bấm vào hình để xem lại';st.classList.remove('on');epCur=-1}
 
+// ===== thi thử =====
+let EXM=null,xs=null,xtimer=null;
+const LT='ABCDEF';
+const loadExm=()=>EXM?Promise.resolve(EXM):fetch('exams.json').then(r=>r.json()).then(d=>EXM=d);
+function examHome(){if(xs&&!xs.done)return;clearInterval(xtimer);
+  loadExm().then(d=>{const R=S.exams||{};
+    $('exw').innerHTML=`<h2 style="margin:4px 0">Đề thi thử HSK 1</h2><p class="xinfo">Theo cấu trúc HSK 3.0 cấp 1 (đề cương 2025): 40 câu trong 40 phút. Nghe 20 câu (4 phần, mỗi bài nghe phát 2 lần), Đọc 20 câu (4 phần). Đề do tiểu đệ tự soạn để luyện tập, không phải đề chính thức.</p>`+
+    d.map((e,i)=>{const r=R[e.name];return`<div class="xcard"><div><b>${esc(e.name)}</b><small>${r?`Lần gần nhất ${r.last}/200 · cao nhất ${r.best}/200`:'Chưa làm'}</small></div><button class="primary" data-xs="${i}">${r?'Làm lại':'Bắt đầu'}</button></div>`}).join('')+
+    `<p class="xinfo">Điểm: mỗi câu 5 điểm, tối đa 200 (nghe 100, đọc 100). Đề cương mới chưa công bố điểm đỗ; tham khảo mốc 120/200 của HSK 1 trước đây.</p>`}).catch(()=>{$('exw').innerHTML='<p class="sync">Chưa tải được đề thi, đại ca thử lại khi có mạng nhé.</p>'})}
+function startExam(i){const e=EXM[i];xs={i,e,ans:{},end:Date.now()+40*60e3,done:false};renderExam();clearInterval(xtimer);xtimer=setInterval(tick,1000);tick();scrollTo(0,0)}
+function tick(){if(!xs||xs.done)return;const ms=xs.end-Date.now();const t=$('xtm');if(t){const m=Math.max(0,Math.floor(ms/60e3)),sec=Math.max(0,Math.floor(ms/1e3)%60);t.textContent=`${m}:${String(sec).padStart(2,'0')}`}
+  if(ms<=0)submitExam()}
+function qNum(pi,qi){return pi*5+qi+1}
+function optHTML(pi,qi,q,part,rev){const key=pi+'-'+qi,my=xs.ans[key];
+  let list;if(part.k=='L1'||part.k=='L2')list=q.pics.map(p=>`<span class="pic">${p}</span>`);
+  else if(part.k=='L4'||part.k=='R4')list=q.opts.map(o=>`<span class="zh">${esc(o.z)}</span><br><small>${esc(o.p)}</small>`);
+  else list=LT.split('').map(l=>`<b>${l}</b>`);
+  return`<div class="xopts${list.length==6?' six':''}">${list.map((h,j)=>{let c='';if(rev){if(j===q.ans)c='ok';else if(j===my)c='bad'}
+    return`<button class="${c}" data-xa="${key}" data-j="${j}" aria-pressed="${my===j}" ${rev?'disabled':''} aria-label="Đáp án ${LT[j]}">${list.length<6?`<small>${LT[j]}</small> `:''}${h}</button>`}).join('')}</div>`}
+function shared(part){if(part.k=='R1')return`<div class="xbox">${part.pics.map((p,j)=>`<p><b>${LT[j]}</b> <span class="pic">${p}</span></p>`).join('')}</div>`;
+  if(part.opts)return`<div class="xbox">${part.opts.map((o,j)=>`<p><b>${LT[j]}</b> <span class="zh">${esc(o.z)}</span><small>${esc(o.p)}</small></p>`).join('')}</div>`;return''}
+function renderExam(rev){const e=xs.e;
+  let h=rev?'':`<div class="xbar"><span class="tm" id="xtm">40:00</span><span class="pg" id="xpg">Đã làm 0/40</span><button class="primary" id="xsub">Nộp bài</button></div>`;
+  if(rev)h+=scoreHTML();
+  e.parts.forEach((p,pi)=>{h+=`<div class="xpart"><h3>${esc(p.title)} (câu ${pi*5+1}–${pi*5+5})</h3><p>${esc(p.how)}</p>${shared(p)}</div>`;
+    p.q.forEach((q,qi)=>{const key=pi+'-'+qi,my=xs.ans[key],wrong=rev&&my!==q.ans;
+      if(rev&&xs.onlyWrong&&!wrong)return;
+      h+=`<div class="xq"><span class="n">${qNum(pi,qi)}.</span>`;
+      if(q.au)h+=`<button class="xplay" data-xp="${key}">${SPK}${rev?'Nghe lại':'Nghe (2 lần)'}</button>`;
+      else h+=`<span class="z zh">${esc(q.z)}</span><div class="p">${esc(q.p)}</div>`;
+      if(p.k=='R4')h+=`<div class="p">说话人想知道什么？</div>`;
+      h+=optHTML(pi,qi,q,p,rev);
+      if(rev)h+=`<div class="xexp">${my===undefined?'Chưa chọn. ':wrong?`Bạn chọn ${LT[my]}, `:'Đúng! '}Đáp án: <b>${LT[q.ans]}</b>${q.tr?`<div class="zh">${esc(q.tr)}</div><div class="p">${esc(q.trp)}</div>`:''}<div>${esc(q.ex)}</div></div>`;
+      h+=`</div>`})});
+  h+=rev?`<p style="text-align:center"><button class="ghost" id="xback">Về danh sách đề</button></p>`:`<p style="text-align:center"><button class="primary" id="xsub2">Nộp bài</button></p>`;
+  $('exw').innerHTML=h;
+  $('xsub')?.addEventListener('click',confirmSubmit);$('xsub2')?.addEventListener('click',confirmSubmit);
+  $('xback')?.addEventListener('click',()=>{xs=null;examHome();scrollTo(0,0)});
+  $('xwrong')?.addEventListener('click',()=>{xs.onlyWrong=!xs.onlyWrong;renderExam(true)});
+  prog()}
+function prog(){const n=Object.keys(xs.ans).length;if($('xpg'))$('xpg').textContent=`Đã làm ${n}/40`}
+let subArm=0;
+function confirmSubmit(e){const n=Object.keys(xs.ans).length;
+  if(n<40&&Date.now()-subArm>4000){subArm=Date.now();e.target.textContent=`Còn ${40-n} câu, bấm lần nữa để nộp`;return}submitExam()}
+function scoreHTML(){let L=0,R=0;xs.e.parts.forEach((p,pi)=>p.q.forEach((q,qi)=>{if(xs.ans[pi+'-'+qi]===q.ans){if(p.k[0]=='L')L+=5;else R+=5}}));const t=L+R;
+  return`<div class="score"><div>${esc(xs.e.name)} · Kết quả</div><b>${t}</b>/200<div class="sp"><span>Nghe ${L}/100</span><span>Đọc ${R}/100</span></div><p>${t>=180?'Xuất sắc! Đại ca sẵn sàng đi thi rồi.':t>=120?'Đạt mốc tham khảo 120. Xem lại câu sai bên dưới nhé.':'Chưa tới mốc 120. Ôn lại từ vựng rồi làm lại nhé.'}</p><button class="ghost" id="xwrong">${xs.onlyWrong?'Xem tất cả câu':'Chỉ xem câu sai'}</button></div>`}
+function submitExam(){if(!xs||xs.done)return;xs.done=true;clearInterval(xtimer);stopX();
+  let t=0;xs.e.parts.forEach((p,pi)=>p.q.forEach((q,qi)=>{if(xs.ans[pi+'-'+qi]===q.ans)t+=5}));
+  S.exams=S.exams||{};const r=S.exams[xs.e.name]||{best:0};S.exams[xs.e.name]={best:Math.max(r.best,t),last:t,at:Date.now()};save();
+  renderExam(true);scrollTo(0,0)}
+let xtok=0;function stopX(){xtok++;try{player.pause();speechSynthesis.cancel()}catch(e){}}
+async function playX(key){stopX();const tok=xtok;const[pi,qi]=key.split('-').map(Number);const q=xs.e.parts[pi].q[qi];const rev=xs.done;
+  for(let r=0;r<(rev?1:2);r++){for(const sg of q.au){if(tok!==xtok)return;const f=fileFor(sg.t,sg.w);
+      if(f){try{await playFile(f)}catch(e){await say2(sg.t,1)}}else await say2(sg.t,sg.w=='m'?.8:1.2);await wait(500)}
+    await wait(1200)}}
+$('exw').addEventListener('click',e=>{const st=e.target.closest('[data-xs]');if(st){loadExm().then(()=>startExam(+st.dataset.xs));return}
+  const p=e.target.closest('[data-xp]');if(p){playX(p.dataset.xp);return}
+  const a=e.target.closest('[data-xa]');if(a&&!xs.done){xs.ans[a.dataset.xa]=+a.dataset.j;a.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===a));prog()}});
+
 // ===== thống kê =====
 function stats(){const n=ORDER.length,lv=[0,0,0,0];ORDER.forEach(h=>lv[dotOf(h)]++);
   const tot=Object.values(S.log).reduce((a,b)=>a+b,0);
@@ -773,8 +861,8 @@ $('srcSel').addEventListener('change',e=>{S.set.src=e.target.value;save();speak(
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.set.mode=b.dataset.m;save();syncSet();render()});
 
 function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));
-  for(const s of['learn','words','video','stats'])$(s).hidden=s!=v;
-  if(v!='video')stopEp();if(v=='video')feed();
+  for(const s of['learn','words','video','exam','stats'])$(s).hidden=s!=v;
+  if(v!='video')stopEp();if(v!='exam')stopX();if(v=='video')feed();if(v=='exam')examHome();
   if(v=='words')list();if(v=='stats')stats();if(v=='learn'){build();render()}}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)view(b.dataset.v)});
 
