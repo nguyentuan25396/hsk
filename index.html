@@ -100,8 +100,9 @@ input[type=search],select{width:100%;border:1px solid var(--line);background:var
 .acts .primary{background:var(--red);color:#fff}
 #wmsg{text-align:center;min-height:24px;font-size:15px;margin-bottom:10px}
 .bs{width:100%;text-align:start;margin-top:14px;display:grid;gap:6px}.bsh{font-size:13px;font-weight:600;color:var(--mute)}.bsc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px;font-size:15px}.bsc .bz{font-size:30px;color:var(--red);text-align:center}.bsc b{font-size:18px;font-weight:500}.bsc i{color:var(--mute);font-style:normal;font-size:13px}.bsc small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.bsc small b{font-size:14px}
+.wbtn svg{width:18px;height:18px}.rr{grid-column:1/-1;background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;text-align:start;border:1px solid var(--line)}.rr .sc{font-size:22px;font-weight:700}.rr .ok{color:#2e7d32}.rr .bad{color:#c62828;text-decoration:underline wavy}.rr .tg{font-size:22px;letter-spacing:1px}.rr small{color:var(--mute)}.rec-on{animation:pulse 1s infinite;color:#fff!important;background:var(--red)!important}@keyframes pulse{50%{opacity:.6}}
 .exs{width:100%;text-align:start;margin-top:14px;display:grid;gap:8px}
-.ex{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
 .ex .z{font-size:19px;line-height:1.35}.ex .z b{color:var(--red)}
 :root[data-theme=dark] .ex .z b{color:#ff8a8f}
 .ex .p{font-size:13px;color:var(--mute)}.ex .v{font-size:14px}
@@ -650,6 +651,29 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 
 const PEN='<svg class="pen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
 
+const MIC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
+const EQ=['他她它','那哪','的地得','吗嘛'].reduce((m,g)=>{for(const c of g)m[c]=g[0];return m},{});
+const norm=t=>[...t].filter(c=>/[\u4e00-\u9fff]/.test(c));
+function grade(tg,hd){const a=norm(tg),b=norm(hd).map(c=>EQ[c]||c),A=a.map(c=>EQ[c]||c);const L=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=A[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ok=new Array(a.length).fill(false);let i=0,j=0;while(i<a.length&&j<b.length){if(A[i]==b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const m=L[0][0],sc=a.length?Math.round(100*m/Math.max(a.length,b.length)):0;return{sc,ok,a}}
+let REC=null;
+function listen(btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const tg=btn.dataset.rec;
+  const host=btn.closest('.ex')||btn;let out=host.nextElementSibling;if(!out||!out.classList.contains('rr')){out=document.createElement('div');out.className='rr';host.after(out)}
+  if(!SR){out.innerHTML='Máy này chưa hỗ trợ nhận giọng nói. Đại ca thử bằng Safari (iPhone) hoặc Chrome nhé.';return}
+  if(REC){try{REC.abort()}catch(e){}REC=null;document.querySelectorAll('.rec-on').forEach(b=>b.classList.remove('rec-on'));return}
+  try{speechSynthesis.cancel();player.pause()}catch(e){}
+  const r=new SR();REC=r;r.lang='zh-CN';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+  btn.classList.add('rec-on');out.innerHTML='🎙️ Đang nghe... nói: <span class="zh">'+esc(tg)+'</span>';let got=false;
+  r.onresult=e=>{got=true;const alts=[...e.results[0]].map(x=>x.transcript);let best=null,hd='';for(const h of alts){const g=grade(tg,h);if(!best||g.sc>best.sc){best=g;hd=h}}
+    const msg=best.sc>=90?'Tuyệt vời! 🎉':best.sc>=70?'Khá tốt, nói lại cho tròn hơn nhé 👍':'Chưa khớp lắm, thử lại nhé 💪';
+    out.innerHTML=`<div><span class="sc ${best.sc>=70?'ok':'bad'}" style="text-decoration:none">${best.sc} điểm</span> · ${msg}</div><div class="tg zh">${best.a.map((c,k)=>`<span class="${best.ok[k]?'ok':'bad'}">${esc(c)}</span>`).join('')}</div><small>Máy nghe được: <span class="zh">${esc(hd)}</span></small>`;
+    const k=new Date().toISOString().slice(0,10);S.sp=S.sp||{};S.sp[k]=(S.sp[k]||0)+1;save()};
+  r.onerror=e=>{got=true;out.innerHTML=e.error=='not-allowed'||e.error=='service-not-allowed'?'Đại ca cần cho phép dùng micro (bấm Cho phép khi máy hỏi, hoặc vào Cài đặt > Safari > Micro).':e.error=='no-speech'?'Chưa nghe thấy gì, đại ca bấm lại và nói to hơn nhé.':'Không nhận được giọng ('+esc(e.error)+'), thử lại nhé.'};
+  r.onend=()=>{btn.classList.remove('rec-on');REC=null;if(!got)out.innerHTML='Chưa nghe thấy gì, đại ca bấm lại và nói nhé.'};
+  try{r.start()}catch(e){btn.classList.remove('rec-on');REC=null;out.innerHTML='Không bật được micro, thử lại nhé.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(b){e.stopPropagation();listen(b)}},true);
 let BS=null;const loadBs=()=>BS||(BS=fetch('bushou.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{BS=null;throw e}));
 function fillBs(el,h){loadBs().then(B=>{const nm=x=>{const n=B.n[x];return n?`<b class="zh">${esc(x)}</b> ${esc(n[0])} <i>(${esc(n[1])})</i>`:`<b class="zh">${esc(x)}</b>`};
   const cs=[...h].filter(c=>B.c[c]&&!/[儿]/.test(c)||B.c[c]&&h.length==1);if(!cs.length){el.remove();return}
@@ -658,7 +682,7 @@ function fillBs(el,h){loadBs().then(B=>{const nm=x=>{const n=B.n[x];return n?`<b
 let EX=null;const loadEx=()=>EX||(EX=fetch('examples.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{EX=null;throw e}));
 loadEx().catch(()=>{});
 function exHTML(h,list){if(!list?.length)return'';const e=esc(h);
-  return list.map(([z,p,v])=>`<div class="ex"><div><div class="z zh">${esc(z).split(e).join('<b>'+e+'</b>')}</div><div class="p">${esc(p)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button></div>`).join('')}
+  return list.map(([z,p,v])=>`<div class="ex"><div><div class="z zh">${esc(z).split(e).join('<b>'+e+'</b>')}</div><div class="p">${esc(p)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button><button data-rec="${esc(z)}" aria-label="Nói thử">${MIC}</button></div>`).join('')}
 function fillEx(el,h){loadEx().then(d=>{if(el.isConnected)el.innerHTML=exHTML(h,d[h])}).catch(()=>{if(el.isConnected)el.innerHTML='<div class="v">Chưa tải được câu ví dụ.</div>'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
 function render(){counts();const st=$('stage');
@@ -686,7 +710,7 @@ function render(){counts();const st=$('stage');
 }
 function flip(){if(shown||!cur)return;shown=true;const w=BY[cur.h],m=S.set.mode;
   $('back').className='ans';
-  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button><div class="bs" id="bs"></div><div class="exs" id="exs"></div>`;
+  $('back').innerHTML=(m=='zh'?'':`<div class="big zh">${esc(w.h)}</div>`)+`<div class="py">${esc(w.p)}</div>`+(m=='vi'?'':`<div class="vi">${esc(w.m)}</div>`)+`<button class="wbtn" id="wr">${PEN}Cách viết</button> <button class="wbtn" data-rec="${esc(w.h)}">${MIC}Nói thử</button><div class="bs" id="bs"></div><div class="exs" id="exs"></div>`;
   fillBs($('bs'),w.h);fillEx($('exs'),w.h);
   $('wr').addEventListener('click',e=>{e.stopPropagation();openW(w)});
   $('tip').remove();$('flip').hidden=true;
@@ -804,7 +828,7 @@ function scene(k,bg){const g='<rect x="0" y="232" width="360" height="68" fill="
 let VD=null,epTok=0,epCur=-1,unlocked=false,obs=null;
 const YT=[{id:'S1DBc9b5v78',n:'花木兰 Hoa Mộc Lan (HSK 1–3)',cc:'vi',t:'Truyện nghe HSK 1–3 · 花木兰 Hoa Mộc Lan',h:'Phụ đề tiếng Việt tự bật. Bấm nút CC trong video để tắt hoặc đổi ngôn ngữ'},{id:'4tpzqsnNNrw',n:'我的朋友 Bạn tôi',cc:'vi',t:'Truyện nghe HSK 1–2 · 我的朋友 Bạn tôi',h:'Phụ đề tiếng Việt tự bật. Muốn tắt hoặc đổi sang tiếng Anh thì bấm nút CC trong video.'},{id:'jt4C4cQ7BeI',n:'Doraemon',t:'Phim: Doraemon · Ngôi nhà biến thành Robot',h:'Phụ đề có sẵn trong video.'},{id:'24Oj4bOACk0',n:'Shadowing HSK 1',list:'PLN7MEvFrgspUfsYuGJord_LVV9gp-L1bZ',t:'Shadowing HSK 1 · Ông lão ấy là ai',h:'Danh sách 11 bài, bấm biểu tượng danh sách trong video để chọn bài khác.'}];
 let GR=null;function gram(){if(GR)return;fetch('grammar.json').then(r=>r.json()).then(d=>{GR=d;let n=0;
-  $('gramList').innerHTML='<p class="sync">Ngữ pháp HSK 1, '+d.reduce((a,g)=>a+g.p.length,0)+' điểm. Bấm vào từng mục để xem.</p>'+d.map(g=>`<h3 class="gg">${esc(g.g)}</h3>`+g.p.map(p=>`<details class="gp"><summary>${++n}. ${esc(p.t)}</summary><div class="gb"><div class="gf zh">${esc(p.f)}</div><div class="ge">${esc(p.e)}</div>${p.x.map(([z,py,v])=>`<div class="ex"><div><div class="z zh">${esc(z)}</div><div class="p">${esc(py)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button></div>`).join('')}</div></details>`).join('')).join('')}).catch(()=>{$('gramList').innerHTML='<p class="sync">Chưa tải được, bạn thử lại khi có mạng nhé.</p>'})}
+  $('gramList').innerHTML='<p class="sync">Ngữ pháp HSK 1, '+d.reduce((a,g)=>a+g.p.length,0)+' điểm. Bấm vào từng mục để xem.</p>'+d.map(g=>`<h3 class="gg">${esc(g.g)}</h3>`+g.p.map(p=>`<details class="gp"><summary>${++n}. ${esc(p.t)}</summary><div class="gb"><div class="gf zh">${esc(p.f)}</div><div class="ge">${esc(p.e)}</div>${p.x.map(([z,py,v])=>`<div class="ex"><div><div class="z zh">${esc(z)}</div><div class="p">${esc(py)}</div><div class="v">${esc(v)}</div></div><button data-say="${esc(z)}" aria-label="Nghe câu">${SPK}</button><button data-rec="${esc(z)}" aria-label="Nói thử">${MIC}</button></div>`).join('')}</div></details>`).join('')).join('')}).catch(()=>{$('gramList').innerHTML='<p class="sync">Chưa tải được, bạn thử lại khi có mạng nhé.</p>'})}
 function feed(){if(VD)return;fetch('videos.json').then(r=>r.json()).then(d=>{VD=d;
   $('feed').innerHTML=YT.map(y=>`<article class="ep yt"><h3>${y.t} <span>· YouTube</span></h3><div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0&playsinline=1${y.list?'&list='+y.list:''}${y.cc?'&cc_load_policy=1&cc_lang_pref='+y.cc+'&hl='+y.cc:''}" title="${y.t}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="hint2">${y.h}</div></article>`).join('')+d.map((e,i)=>`<article class="ep" data-i="${i}"><h3>Tập ${i+1}: ${esc(e.t)} <span>· Bánh Bao và Mèo Miu</span></h3><div class="stage" id="st${i}" data-p="">${scene(e.s,e.bg)}<button class="playb" aria-label="Phát tập ${i+1}">${PLAY}</button></div><div class="sub" id="sb${i}"><div class="who">Bấm vào hình để xem</div><div class="z zh"></div><div class="p"></div><div class="v"></div></div><div class="tr" id="tr${i}">${e.l.map((l,k)=>`<div class="tl" data-say="${esc(l.z)}"><span class="tw">${CH[l.w].n}</span><div class="tz">${(l.r||[[l.z,'']]).map(([w,p])=>`<ruby>${esc(w)}<rt>${esc(p)}</rt></ruby>`).join('')}</div><div class="tv">${esc(l.v)}</div></div>`).join('')}</div><div class="chips">${e.words.map(w=>`<button class="zh" data-s="${esc(w)}" title="${esc(BY[w]?.m||'')}">${esc(w)}</button>`).join('')}</div><div class="hint2">${i<d.length-1?'Vuốt lên để xem tập tiếp':'Hết rồi! Tập mới sẽ có sau.'}</div></article>`).join('');
   $('vlist').innerHTML=YT.map((y,k)=>`<button class="vi" data-j="${k}"><span class="th"><img src="https://i.ytimg.com/vi/${y.id}/mqdefault.jpg" alt="" loading="lazy"></span><span><b>${esc(y.n)}</b><small>YouTube</small></span></button>`).join('')+d.map((e,i)=>`<button class="vi" data-j="${YT.length+i}"><span class="th">🥟🐱</span><span><b>Tập ${i+1}: ${esc(e.t)}</b><small>Bánh Bao và Mèo Miu · có phụ đề chạy</small></span></button>`).join('');
